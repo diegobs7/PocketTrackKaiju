@@ -56,7 +56,8 @@ data class UsuarioResponse(
     val telefono: String? = null,
     val fechaNacimiento: String? = null,
     val region: String? = null,
-    val direccion: String? = null
+    val direccion: String? = null,
+    val creadoEn: String? = null
 )
 
 /** Cuerpo de error del backend: {"status":409,"error":"Conflict","message":"..."} */

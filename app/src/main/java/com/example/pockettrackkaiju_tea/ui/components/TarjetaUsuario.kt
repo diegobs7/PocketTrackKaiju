@@ -41,6 +41,12 @@ fun TarjetaUsuario(
                 text = "Rol: ${etiquetaRol(usuario.rol)}",
                 style = MaterialTheme.typography.bodyMedium
             )
+            usuario.creadoEn?.let {
+                Text(
+                    text = "Creado en: ${it.take(10)}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
             if (!usuario.activo) {
                 Text(
                     text = "Cuenta desactivada",
