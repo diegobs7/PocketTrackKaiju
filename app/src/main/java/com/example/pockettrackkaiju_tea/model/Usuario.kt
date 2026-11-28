@@ -11,5 +11,6 @@ data class Usuario(
     val nombre: String,
     val correo: String,
     val rol: Rol,
-    val activo: Boolean = true
+    val activo: Boolean = true,
+    val creadoEn: String? = null
 )

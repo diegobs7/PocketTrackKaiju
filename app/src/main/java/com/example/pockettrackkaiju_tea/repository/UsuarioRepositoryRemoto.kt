@@ -130,6 +130,7 @@ class UsuarioRepositoryRemoto(
         nombre = nombre,
         correo = email,
         rol = Rol.valueOf(rol),
-        activo = activo
+        activo = activo,
+        creadoEn = creadoEn
     )
 }
