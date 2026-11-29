@@ -7,24 +7,30 @@ Diego Bergeret · di.bergeret@duocuc.cl
 
 **Caso:** Gestión y trazabilidad de inventario para Kaiju. La tienda llevaba el control de stock en registros manuales y planillas, lo que provocaba diferencias entre el stock registrado y el real, olvidos de entradas o salidas y poca visibilidad de los productos por reponer. PocketTrackKaiju es una app Android que permite consultar productos, registrar movimientos de inventario y ventas, y avisar cuando un producto llega a su stock mínimo, con acceso según el rol de cada persona.
 
-**Arquitectura:** Kotlin + Jetpack Compose (Material 3), patrón MVVM con Room para la persistencia local.
+**Arquitectura:** Kotlin + Jetpack Compose (Material 3), patrón MVVM con Room para la persistencia local de productos y movimientos. Los **usuarios** viven en un backend Spring Boot propio, al que la app se conecta con Retrofit.
+
+**Repositorios:**
+- App móvil (este repositorio): https://github.com/diegobs7/PocketTrackKaiju
+- Backend de usuarios (compartido con DSY1104): https://github.com/diegobs7/veterinaria-san-marcos-backend
 
 ## Diseño y planificación
 - Sketch, wireframe, mockup y demás material de diseño del equipo: [Carpeta de Drive](https://drive.google.com/drive/folders/1mIGXUw-aqeLa104GZ0dn6G4jYbKgph-0?usp=sharing)
 - Planificación en Trello: [Aplicacion Movil Para Kaiju](https://trello.com/b/I1EDK3JD/aplicacion-movil-para-kaiju)
 
 ## Funcionalidades implementadas
-- **Inicio de sesión** con correo y contraseña, con opción "Recordarme" (se guarda solo el id del usuario en SharedPreferences). **Registro** de usuarios nuevos, que quedan con rol Vendedor.
+- **Inicio de sesión contra el backend** con correo y contraseña (el backend entrega un token JWT que la app envía en cada petición). Opción "Recordarme": se guarda el id del usuario y el token en SharedPreferences, y al reabrir la app se restaura la sesión consultando `/auth/me`. **Registro** de usuarios nuevos, que quedan con rol Vendedor.
+- **Engranaje en el login** para cambiar la dirección del servidor (IP del backend) sin recompilar. Por defecto apunta al backend en AWS.
 - **Roles y permisos:** el menú y las acciones cambian según el rol.
 - **Catálogo** de productos con búsqueda y filtro por categoría, y **detalle del producto** con foto, stock, indicador de stock bajo e historial de movimientos.
 - **Gestión de productos** (administrador): agregar, editar y eliminar con confirmación. No se puede eliminar un producto que ya tiene movimientos.
 - **Movimientos de inventario:** entrada, salida por venta, salida por consumo y ajuste. Actualizan el stock y no permiten sacar más unidades de las que hay. Cada movimiento queda con fecha y responsable.
 - **Ventas** (administrador): productos más y menos vendidos y categorías más vendidas.
 - **Alertas de stock bajo:** pestaña con los productos que están en su stock mínimo o por debajo.
-- **Gestión de usuarios** (administrador): listar, cambiar rol y eliminar.
+- **Gestión de usuarios conectada al backend** (administrador): crear, listar, editar, cambiar rol, desactivar, reactivar y eliminar definitivamente. Se muestra la fecha de creación de cada usuario.
+- **Valor del dólar (API externa):** banner en el catálogo con el dólar del día y precio en USD en cada producto (mindicador.cl).
 - **Formularios validados** (login, registro, producto y movimiento) con mensajes de error por campo. Las reglas viven en los ViewModels, no en las pantallas.
 - **Animaciones** de retroalimentación en los formularios y splash de inicio.
-- **Pruebas unitarias** de los ViewModels (carpeta `app/src/test`).
+- **Pruebas:** más de 100 pruebas unitarias de ViewModels, repositorios y configuración (`app/src/test`) y pruebas de emulación del flujo de login (`app/src/androidTest`).
 
 ### Permisos por rol
 | Rol | Qué puede hacer |
@@ -39,6 +45,31 @@ Diego Bergeret · di.bergeret@duocuc.cl
 | Cámara (CameraX + ML Kit) | `CAMERA`, permiso peligroso: se pide en tiempo de ejecución al abrir el escáner o la foto | Leer códigos de barras o QR para registrar movimientos y productos más rápido, y tomar la foto del producto | Se explica para qué se usa el permiso y se ofrece abrir los ajustes. La app sigue funcionando: los códigos se pueden escribir a mano. |
 | Notificaciones | `POST_NOTIFICATIONS`, permiso peligroso desde Android 13: se pide en tiempo de ejecución. Antes de Android 13 no se pide. | Avisar cuando un producto llega a su stock mínimo | No se envían avisos, pero los productos con stock bajo se siguen viendo en la pestaña Alertas. |
 
+## Endpoints utilizados
+
+### Backend de usuarios (propio)
+Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app envía `aplicacion = KAIJU`, y los roles son `ADMINISTRADOR`, `VENDEDOR` y `ENCARGADO_INVENTARIO`. Dirección por defecto: `http://100.60.237.85:8080/` (se cambia desde el engranaje del login).
+
+| Método | Ruta | Para qué la usa la app |
+|---|---|---|
+| POST | `/api/v1/auth/login` | Iniciar sesión (devuelve el token) |
+| POST | `/api/v1/auth/register` | Registro de usuarios nuevos |
+| GET | `/api/v1/auth/me` | Restaurar la sesión y datos del usuario |
+| GET | `/api/v1/usuarios` | Listar usuarios |
+| GET | `/api/v1/usuarios/{id}` | Leer un usuario antes de editarlo |
+| POST | `/api/v1/usuarios` | Crear usuario con rol (administrador) |
+| PUT | `/api/v1/usuarios/{id}` | Editar usuario |
+| PATCH | `/api/v1/usuarios/{id}/rol` | Cambiar rol |
+| DELETE | `/api/v1/usuarios/{id}` | Desactivar usuario |
+| PATCH | `/api/v1/usuarios/{id}/activar` | Reactivar usuario |
+| DELETE | `/api/v1/usuarios/{id}/eliminar` | Eliminar definitivamente |
+
+### APIs externas (no se mezclan con el backend)
+| API | Endpoint | Uso en la app |
+|---|---|---|
+| mindicador.cl (dólar) | `GET https://mindicador.cl/api/dolar` | Banner del dólar y precio en USD en el catálogo |
+| PokéAPI | `GET https://pokeapi.co/api/v2/pokemon/{nombre o número}` | Easter egg (ver más abajo) |
+
 ## Cómo ejecutar el proyecto
 **Requisitos:** Android Studio estable reciente (compatible con Android Gradle Plugin 9.x) y un celular Android 7.0 o superior (API 24+) o un emulador. La cámara se prueba mejor en un celular real.
 
@@ -46,18 +77,26 @@ Diego Bergeret · di.bergeret@duocuc.cl
 2. Abrir la carpeta en Android Studio y esperar el *Gradle Sync*.
 3. Conectar el celular (con depuración USB) o iniciar un emulador, y presionar **Run**.
 4. Si ya había una versión anterior instalada en el dispositivo, desinstalarla primero, porque la base de datos cambió.
+5. **Backend:** la app necesita el backend en ejecución (ver el README del repositorio del backend). En la pantalla de login, el **engranaje** abre el diálogo del servidor: ahí se escribe la IP o dirección del backend (`http://IP:8080/`) y se guarda; **Restablecer** vuelve a la dirección por defecto. El teléfono o emulador debe tener acceso de red a esa dirección y al puerto 8080. El backend crea al arrancar un administrador con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`; con él se entra y se crean los demás usuarios.
+6. Para instalar sin compilar, usar el **APK firmado** de la carpeta `entrega/`.
 
-**Usuarios de prueba** (datos ficticios, se crean la primera vez que se abre la app; clave `1234`):
-
-| Correo | Rol |
-|---|---|
-| `andres@kaiju.cl` | Administrador |
-| `diego@kaiju.cl` | Encargado de inventario |
-| `thomas@kaiju.cl` | Vendedor |
+**Usuarios:** viven en el backend. Se entra con el administrador que crea el backend al arrancar y desde la pantalla de usuarios se crean los demás. Roles de cada app: Administrador, Encargado de inventario y Vendedor.
 
 El catálogo parte vacío: entrar como administrador y crear productos con el botón **+**.
 
 **Pruebas unitarias:** `./gradlew testDebugUnitTest` (o botón derecho sobre `app/src/test` y *Run Tests*).
+
+**Pruebas de emulación:** con un emulador o celular conectado, `./gradlew connectedDebugAndroidTest` (o botón derecho sobre `app/src/androidTest` y *Run Tests*). Comprueban el login funcionando en pantalla.
+
+## APK firmado y llave
+- **APK firmado (release):** `entrega/PocketTrackKaiju-release.apk`, firmado con la llave de práctica del curso.
+- **Llave:** `llaves/kaiju-release.jks` (llave creada solo para este curso, no se usa en ninguna app real).
+- **Configuración de firma:** `signingConfigs` en `app/build.gradle.kts`, que lee las credenciales desde `keystore.properties` en la raíz (archivo ignorado por Git). El formato está en `keystore.properties.example`.
+- **Cómo generarlo de nuevo:** copiar `keystore.properties.example` a `keystore.properties`, completar las contraseñas de la llave y ejecutar `./gradlew assembleRelease`. El resultado queda en `app/build/outputs/apk/release/app-release.apk`.
+
+| APK firmado | Llave `.jks` |
+|---|---|
+| ![APK firmado](docs/apk-firmado.png) | ![Llave jks](docs/llave-jks.png) |
 
 ## Estructura del proyecto (`app/src/main/java/com/example/pockettrackkaiju_tea`)
 - `model/`: entidades de Room (Producto, Usuario, Movimiento), enums y reglas de permisos por rol.
