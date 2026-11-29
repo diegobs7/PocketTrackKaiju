@@ -16,3 +16,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Llaves y credenciales de firma
+*.jks
+*.keystore
+keystore.properties
+
+# Excepción: la llave de práctica del curso sí va al repositorio
+!llaves/kaiju-release.jks
