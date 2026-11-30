@@ -12,6 +12,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 **Repositorios:**
 - App móvil (este repositorio): https://github.com/diegobs7/PocketTrackKaiju
 - Backend de usuarios (compartido con DSY1104): https://github.com/diegobs7/veterinaria-san-marcos-backend
+- Link Drive: https://drive.google.com/drive/folders/1V6GZy7kpqRMFlPZa9oV5EDltnO8Kaddy?usp=sharing
 
 ## Diseño y planificación
 - Sketch, wireframe, mockup y demás material de diseño del equipo: [Carpeta de Drive](https://drive.google.com/drive/folders/1mIGXUw-aqeLa104GZ0dn6G4jYbKgph-0?usp=sharing)
