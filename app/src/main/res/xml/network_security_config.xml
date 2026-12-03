@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Reglas de red de la versión release. Por defecto no se permite HTTP sin cifrar.
+    Solo se permite para el backend de AWS y para el emulador de Android Studio.
+    Si cambia la IP definida en URL_BACKEND_RELEASE (gradle.properties), actualízala aquí.
+    La versión debug usa su propio archivo en app/src/debug/res/xml/.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">54.236.143.16</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>
