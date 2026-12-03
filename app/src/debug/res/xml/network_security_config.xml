@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Reglas de red de la versión debug (Android Studio). Se permite HTTP sin cifrar para
+    cualquier dirección, así el engranaje del login sirve con cualquier IP al desarrollar.
+    Reemplaza al archivo del mismo nombre de app/src/main/res/xml/ solo en debug.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
