@@ -12,7 +12,7 @@ import com.example.pockettrackkaiju_tea.model.Producto
 @Database(
     entities = [Producto::class, Movimiento::class],
     version = 2,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -29,7 +29,7 @@ abstract class AppDatabase : RoomDatabase() {
                     contexto.applicationContext,
                     AppDatabase::class.java,
                     "pockettrack_db"
-                ).fallbackToDestructiveMigration(true)
+                ).addMigrations(Migraciones.MIGRACION_1_2)
                     .build().also { instancia = it }
             }
     }
