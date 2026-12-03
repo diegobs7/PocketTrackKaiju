@@ -2,6 +2,7 @@ package com.example.pockettrackkaiju_tea
 
 import com.example.pockettrackkaiju_tea.util.ConfigServidor
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -40,5 +41,11 @@ class ConfigServidorTest {
             ConfigServidor.URL_POR_DEFECTO,
             ConfigServidor.normalizar(ConfigServidor.URL_POR_DEFECTO)
         )
+    }
+
+    @Test
+    fun laDireccionPorDefectoVieneDelEntornoYNoEsUnaIpVieja() {
+        assertEquals(BuildConfig.URL_BACKEND, ConfigServidor.URL_POR_DEFECTO)
+        assertFalse(ConfigServidor.URL_POR_DEFECTO.contains("100.60.237.85"))
     }
 }

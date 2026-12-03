@@ -2,11 +2,12 @@ package com.example.pockettrackkaiju_tea.util
 
 import android.content.Context
 import androidx.core.content.edit
+import com.example.pockettrackkaiju_tea.BuildConfig
 
 /**
  * Dirección del backend de Kaiju. Se guarda en SharedPreferences para poder cambiarla desde
- * el engranaje de la pantalla de login sin recompilar: la IP de la instancia de AWS cambia cuando se reinicia,
- * y el docente puede apuntar la app a un backend local.
+ * el engranaje de la pantalla de login sin recompilar: la IP de la instancia de AWS cambia
+ * cuando se reinicia, y el docente puede apuntar la app a un backend local.
  */
 class ConfigServidor(contexto: Context) {
 
@@ -31,11 +32,12 @@ class ConfigServidor(contexto: Context) {
 
     companion object {
         /**
-         * Backend en AWS (IP elástica, disponible hasta el lunes 30-nov-2026). Para otro servidor
-         * se cambia desde el engranaje del login; con un backend local en el emulador de
-         * Android Studio, la dirección es 10.0.2.2:8080.
+         * Dirección por defecto según el tipo de compilación, definida en app/build.gradle.kts:
+         * debug apunta a 10.0.2.2:8080 (el computador, visto desde el emulador) y release lee
+         * URL_BACKEND_RELEASE de gradle.properties. Para otro servidor se cambia desde el
+         * engranaje del login, sin recompilar.
          */
-        const val URL_POR_DEFECTO = "http://100.60.237.85:8080/"
+        const val URL_POR_DEFECTO = BuildConfig.URL_BACKEND
         private const val CLAVE_URL = "url_base"
 
         /**

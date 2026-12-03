@@ -12,6 +12,9 @@ val keystoreProps = Properties()
 val keystoreFile = rootProject.file("keystore.properties")
 if (keystoreFile.exists()) keystoreProps.load(FileInputStream(keystoreFile))
 
+val urlBackendRelease: String = providers.gradleProperty("URL_BACKEND_RELEASE")
+    .getOrElse("http://10.0.2.2:8080/")
+
 android {
     namespace = "com.example.pockettrackkaiju_tea"
     compileSdk {
@@ -40,7 +43,11 @@ android {
         }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "URL_BACKEND", "\"http://10.0.2.2:8080/\"")
+        }
         release {
+            buildConfigField("String", "URL_BACKEND", "\"$urlBackendRelease\"")
             signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = true
@@ -54,6 +61,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 ksp {

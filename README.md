@@ -19,7 +19,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 
 ## Funcionalidades implementadas
 - **Inicio de sesión contra el backend** con correo y contraseña (el backend entrega un token JWT que la app envía en cada petición). Opción "Recordarme": se guarda el id del usuario y el token en SharedPreferences, y al reabrir la app se restaura la sesión consultando `/auth/me`. **Registro** de usuarios nuevos, que quedan con rol Vendedor.
-- **Engranaje en el login** para cambiar la dirección del servidor (IP del backend) sin recompilar. Por defecto apunta al backend en AWS.
+- **Engranaje en el login** para cambiar la dirección del servidor (IP del backend) sin recompilar. Por defecto apunta al servidor de cada compilación: el computador (`10.0.2.2:8080`) en debug y el backend en AWS en release.
 - **Roles y permisos:** el menú y las acciones cambian según el rol.
 - **Catálogo** de productos con búsqueda y filtro por categoría, y **detalle del producto** con foto, stock, indicador de stock bajo e historial de movimientos.
 - **Gestión de productos** (administrador): agregar, editar y eliminar con confirmación. No se puede eliminar un producto que ya tiene movimientos.
@@ -30,7 +30,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 - **Valor del dólar (API externa):** banner en el catálogo con el dólar del día y precio en USD en cada producto (mindicador.cl).
 - **Formularios validados** (login, registro, producto y movimiento) con mensajes de error por campo. Las reglas viven en los ViewModels, no en las pantallas.
 - **Animaciones** de retroalimentación en los formularios y splash de inicio.
-- **Pruebas:** más de 100 pruebas unitarias de ViewModels, repositorios y configuración (`app/src/test`) y pruebas de emulación del flujo de login (`app/src/androidTest`).
+- **Pruebas:** 115 pruebas unitarias de ViewModels, repositorios y configuración (`app/src/test`) y pruebas de emulación del flujo de login (`app/src/androidTest`).
 
 ### Permisos por rol
 | Rol | Qué puede hacer |
@@ -48,7 +48,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 ## Endpoints utilizados
 
 ### Backend de usuarios (propio)
-Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app envía `aplicacion = KAIJU`, y los roles son `ADMINISTRADOR`, `VENDEDOR` y `ENCARGADO_INVENTARIO`. Dirección por defecto: `http://100.60.237.85:8080/` (se cambia desde el engranaje del login).
+Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app envía `aplicacion = KAIJU`, y los roles son `ADMINISTRADOR`, `VENDEDOR` y `ENCARGADO_INVENTARIO`. Dirección por defecto: depende de la compilación. La versión debug (Android Studio) usa `http://10.0.2.2:8080/`, que es el computador visto desde el emulador; la versión release (el APK de `entrega/`) usa la dirección definida en `URL_BACKEND_RELEASE` de `gradle.properties`. En ambos casos se cambia desde el engranaje del login.
 
 | Método | Ruta | Para qué la usa la app |
 |---|---|---|
@@ -76,8 +76,8 @@ Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app 
 1. Clonar el repositorio: `git clone https://github.com/diegobs7/PocketTrackKaiju.git`
 2. Abrir la carpeta en Android Studio y esperar el *Gradle Sync*.
 3. Conectar el celular (con depuración USB) o iniciar un emulador, y presionar **Run**.
-4. Si ya había una versión anterior instalada en el dispositivo, desinstalarla primero, porque la base de datos cambió.
-5. **Backend:** la app necesita el backend en ejecución (ver el README del repositorio del backend). En la pantalla de login, el **engranaje** abre el diálogo del servidor: ahí se escribe la IP o dirección del backend (`http://IP:8080/`) y se guarda; **Restablecer** vuelve a la dirección por defecto. El teléfono o emulador debe tener acceso de red a esa dirección y al puerto 8080. El backend crea al arrancar un administrador con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`; con él se entra y se crean los demás usuarios.
+4. Si ya había una versión anterior instalada, se actualiza sin perder los productos ni los movimientos: la base de datos tiene migraciones (ver `database/Migraciones.kt`).
+5. **Backend:** la app necesita el backend en ejecución (ver el README del repositorio del backend). La dirección por defecto se define por entorno en `app/build.gradle.kts`: debug apunta a `http://10.0.2.2:8080/` (tu computador, desde el emulador) y release lee `URL_BACKEND_RELEASE` de `gradle.properties`. Para usar otro servidor sin recompilar, en el login el **engranaje** abre el diálogo del servidor: se escribe la IP o dirección (`http://IP:8080/`) y se guarda; **Restablecer** vuelve a la dirección por defecto. El teléfono o emulador debe tener acceso de red a esa dirección y al puerto 8080. El backend crea al arrancar un administrador con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`; con él se entra y se crean los demás usuarios.
 6. Para instalar sin compilar, usar el **APK firmado** de la carpeta `entrega/`.
 
 **Usuarios:** viven en el backend. Se entra con el administrador que crea el backend al arrancar y desde la pantalla de usuarios se crean los demás. Roles de cada app: Administrador, Encargado de inventario y Vendedor.
@@ -99,9 +99,9 @@ El catálogo parte vacío: entrar como administrador y crear productos con el bo
 | ![APK firmado](docs/apk-firmado.png) | ![Llave jks](docs/llave-jks.png) |
 
 ## Estructura del proyecto (`app/src/main/java/com/example/pockettrackkaiju_tea`)
-- `model/`: entidades de Room (Producto, Usuario, Movimiento), enums y reglas de permisos por rol.
-- `database/`: base de datos Room y los DAOs.
-- `repository/`: repositorios, los únicos que hablan con los DAOs.
+- `model/`: modelos de la app (Producto y Movimiento son entidades de Room; Usuario es un modelo del backend), enums y reglas de permisos por rol.
+- `database/`: base de datos Room (versión 2) con los DAOs de productos y movimientos, y las migraciones en `Migraciones.kt`. Los esquemas exportados están en `app/schemas/`.
+- `repository/`: repositorios, los únicos que hablan con los DAOs o con el backend.
 - `viewmodel/`: ViewModels con el estado (StateFlow) y las validaciones, más la fábrica que les entrega los repositorios.
 - `ui/`: pantallas, componentes reutilizables y tema (colores y tipografía).
 - `navigation/`: rutas y NavHost.
