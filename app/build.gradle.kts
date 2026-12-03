@@ -56,7 +56,9 @@ android {
         compose = true
     }
 }
-
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
 dependencies {
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.camera.core)
