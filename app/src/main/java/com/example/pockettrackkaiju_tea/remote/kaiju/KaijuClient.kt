@@ -29,7 +29,9 @@ class KaijuClient(
             .build()
 
         Retrofit.Builder()
-            .baseUrl("http://localhost/") // Marcador: interceptorDeServidor() pone la URL real.
+            // Retrofit exige una URL base. Es la del entorno (debug o release); el
+            // interceptorDeServidor() la reemplaza en cada petición por la guardada en el engranaje.
+            .baseUrl(ConfigServidor.URL_POR_DEFECTO)
             .client(clienteHttp)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
