@@ -11,7 +11,7 @@ import com.example.pockettrackkaiju_tea.remote.kaiju.KaijuApi
 import com.example.pockettrackkaiju_tea.remote.kaiju.LoginRequest
 import com.example.pockettrackkaiju_tea.remote.kaiju.RegistroRequest
 import com.example.pockettrackkaiju_tea.remote.kaiju.UsuarioResponse
-import com.example.pockettrackkaiju_tea.util.SesionGuardada
+import com.example.pockettrackkaiju_tea.util.AlmacenSesion
 import com.google.gson.Gson
 import retrofit2.HttpException
 import java.io.IOException
@@ -20,12 +20,12 @@ import java.io.IOException
  * Implementación de [UsuarioRepository] contra el backend Spring Boot.
  * Traduce toda falla a [ErrorBackend], que es lo único que los ViewModels saben manejar.
  *
- * El token vive en memoria y también en [SesionGuardada], para que "Recordarme" pueda
+ * El token vive en memoria y también en [AlmacenSesion], para que "Recordarme" pueda
  * restaurar la sesión al abrir la app (SesionViewModel luego llama a [obtenerPerfil]).
  */
 class UsuarioRepositoryRemoto(
     private val api: KaijuApi,
-    private val sesion: SesionGuardada
+    private val sesion: AlmacenSesion
 ) : UsuarioRepository {
 
     @Volatile
