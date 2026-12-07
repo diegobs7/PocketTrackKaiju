@@ -140,24 +140,24 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp; * el engranaje de la pantalla de login sin recompilar: la IP de la instancia de AWS cambia
 &nbsp; * cuando se reinicia, y el docente puede apuntar la app a un backend local.
 &nbsp; */
-<b class="nc">&nbsp;class ConfigServidor(contexto: Context) {</b>
+<b class="nc">&nbsp;class ConfigServidor(contexto: Context) : DireccionServidor {</b>
 &nbsp;
 &nbsp;    private val preferencias =
 <b class="nc">&nbsp;        contexto.getSharedPreferences(&quot;config_servidor&quot;, Context.MODE_PRIVATE)</b>
 &nbsp;
 &nbsp;    /** URL base vigente, siempre con &quot;http://&quot; o &quot;https://&quot; y barra final. */
-&nbsp;    fun urlBase(): String =
+&nbsp;    override fun urlBase(): String =
 <b class="nc">&nbsp;        preferencias.getString(CLAVE_URL, null) ?: URL_POR_DEFECTO</b>
 &nbsp;
 &nbsp;    /** Guarda la URL si es válida y devuelve true; si no lo es, no cambia nada. */
-&nbsp;    fun guardar(texto: String): Boolean {
+&nbsp;    override fun guardar(texto: String): Boolean {
 <b class="nc">&nbsp;        val url = normalizar(texto) ?: return false</b>
 <b class="nc">&nbsp;        preferencias.edit { putString(CLAVE_URL, url) }</b>
 <b class="nc">&nbsp;        return true</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    /** Vuelve a la dirección por defecto. */
-&nbsp;    fun restablecer() {
+&nbsp;    override fun restablecer() {
 <b class="nc">&nbsp;        preferencias.edit { remove(CLAVE_URL) }</b>
 &nbsp;    }
 &nbsp;
@@ -210,7 +210,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-12-07 12:37</div>
+    <div style="float:right;">generated on 2026-12-07 13:11</div>
 </div>
 </body>
 </html>

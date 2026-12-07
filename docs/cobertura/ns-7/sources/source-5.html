@@ -48,34 +48,34 @@ Current scope:     <a href="../../index.html">all classes</a>
   <td class="name">KaijuClient</td>
 <td class="coverageStat">
   <span class="percent">
-    0%
+    100%
   </span>
   <span class="absValue">
-    (0/1)
+    (1/1)
   </span>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    0%
+    100%
   </span>
   <span class="absValue">
-    (0/6)
+    (6/6)
   </span>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    0%
+    75%
   </span>
   <span class="absValue">
-    (0/4)
+    (3/4)
   </span>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    0%
+    100%
   </span>
   <span class="absValue">
-    (0/34)
+    (34/34)
   </span>
 </td>
 </tr>
@@ -90,6 +90,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.remote.kaiju
 &nbsp;
 &nbsp;import com.example.pockettrackkaiju_tea.util.ConfigServidor
+&nbsp;import com.example.pockettrackkaiju_tea.util.DireccionServidor
 &nbsp;import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 &nbsp;import okhttp3.Interceptor
 &nbsp;import okhttp3.OkHttpClient
@@ -104,51 +105,51 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp; *
 &nbsp; * @param token entrega el token JWT vigente, o null si no hay sesión (login y registro).
 &nbsp; */
-<b class="nc">&nbsp;class KaijuClient(</b>
-<b class="nc">&nbsp;    private val config: ConfigServidor,</b>
-<b class="nc">&nbsp;    private val token: () -&gt; String?</b>
+<b class="fc">&nbsp;class KaijuClient(</b>
+<b class="fc">&nbsp;    private val config: DireccionServidor,</b>
+<b class="fc">&nbsp;    private val token: () -&gt; String?</b>
 &nbsp;) {
 &nbsp;
-<b class="nc">&nbsp;    val api: KaijuApi by lazy {</b>
-<b class="nc">&nbsp;        val clienteHttp = OkHttpClient.Builder()</b>
-<b class="nc">&nbsp;            .addInterceptor(interceptorDeServidor())</b>
-<b class="nc">&nbsp;            .addInterceptor(interceptorDeToken())</b>
-<b class="nc">&nbsp;            .connectTimeout(10, TimeUnit.SECONDS)</b>
-<b class="nc">&nbsp;            .callTimeout(20, TimeUnit.SECONDS)</b>
-<b class="nc">&nbsp;            .build()</b>
+<b class="fc">&nbsp;    val api: KaijuApi by lazy {</b>
+<b class="fc">&nbsp;        val clienteHttp = OkHttpClient.Builder()</b>
+<b class="fc">&nbsp;            .addInterceptor(interceptorDeServidor())</b>
+<b class="fc">&nbsp;            .addInterceptor(interceptorDeToken())</b>
+<b class="fc">&nbsp;            .connectTimeout(10, TimeUnit.SECONDS)</b>
+<b class="fc">&nbsp;            .callTimeout(20, TimeUnit.SECONDS)</b>
+<b class="fc">&nbsp;            .build()</b>
 &nbsp;
-<b class="nc">&nbsp;        Retrofit.Builder()</b>
+<b class="fc">&nbsp;        Retrofit.Builder()</b>
 &nbsp;            // Retrofit exige una URL base. Es la del entorno (debug o release); el
 &nbsp;            // interceptorDeServidor() la reemplaza en cada petición por la guardada en el engranaje.
-<b class="nc">&nbsp;            .baseUrl(ConfigServidor.URL_POR_DEFECTO)</b>
-<b class="nc">&nbsp;            .client(clienteHttp)</b>
-<b class="nc">&nbsp;            .addConverterFactory(GsonConverterFactory.create())</b>
-<b class="nc">&nbsp;            .build()</b>
-<b class="nc">&nbsp;            .create(KaijuApi::class.java)</b>
+<b class="fc">&nbsp;            .baseUrl(ConfigServidor.URL_POR_DEFECTO)</b>
+<b class="fc">&nbsp;            .client(clienteHttp)</b>
+<b class="fc">&nbsp;            .addConverterFactory(GsonConverterFactory.create())</b>
+<b class="fc">&nbsp;            .build()</b>
+<b class="fc">&nbsp;            .create(KaijuApi::class.java)</b>
 &nbsp;    }
 &nbsp;
-<b class="nc">&nbsp;    private fun interceptorDeServidor() = Interceptor { cadena -&gt;</b>
-<b class="nc">&nbsp;        val original = cadena.request()</b>
-<b class="nc">&nbsp;        val destino = config.urlBase().toHttpUrlOrNull()</b>
-<b class="nc">&nbsp;        val peticion = if (destino == null) original else {</b>
-<b class="nc">&nbsp;            val nueva = original.url.newBuilder()</b>
-<b class="nc">&nbsp;                .scheme(destino.scheme)</b>
-<b class="nc">&nbsp;                .host(destino.host)</b>
-<b class="nc">&nbsp;                .port(destino.port)</b>
-<b class="nc">&nbsp;                .build()</b>
-<b class="nc">&nbsp;            original.newBuilder().url(nueva).build()</b>
+<b class="fc">&nbsp;    private fun interceptorDeServidor() = Interceptor { cadena -&gt;</b>
+<b class="fc">&nbsp;        val original = cadena.request()</b>
+<b class="fc">&nbsp;        val destino = config.urlBase().toHttpUrlOrNull()</b>
+<b class="pc">&nbsp;        val peticion = if (destino == null) original else {</b>
+<b class="fc">&nbsp;            val nueva = original.url.newBuilder()</b>
+<b class="fc">&nbsp;                .scheme(destino.scheme)</b>
+<b class="fc">&nbsp;                .host(destino.host)</b>
+<b class="fc">&nbsp;                .port(destino.port)</b>
+<b class="fc">&nbsp;                .build()</b>
+<b class="fc">&nbsp;            original.newBuilder().url(nueva).build()</b>
 &nbsp;        }
-<b class="nc">&nbsp;        cadena.proceed(peticion)</b>
+<b class="fc">&nbsp;        cadena.proceed(peticion)</b>
 &nbsp;    }
 &nbsp;
-<b class="nc">&nbsp;    private fun interceptorDeToken() = Interceptor { cadena -&gt;</b>
-<b class="nc">&nbsp;        val jwt = token()</b>
-<b class="nc">&nbsp;        val peticion = if (jwt == null) cadena.request() else {</b>
-<b class="nc">&nbsp;            cadena.request().newBuilder()</b>
-<b class="nc">&nbsp;                .header(&quot;Authorization&quot;, &quot;Bearer $jwt&quot;)</b>
-<b class="nc">&nbsp;                .build()</b>
+<b class="fc">&nbsp;    private fun interceptorDeToken() = Interceptor { cadena -&gt;</b>
+<b class="fc">&nbsp;        val jwt = token()</b>
+<b class="fc">&nbsp;        val peticion = if (jwt == null) cadena.request() else {</b>
+<b class="fc">&nbsp;            cadena.request().newBuilder()</b>
+<b class="fc">&nbsp;                .header(&quot;Authorization&quot;, &quot;Bearer $jwt&quot;)</b>
+<b class="fc">&nbsp;                .build()</b>
 &nbsp;        }
-<b class="nc">&nbsp;        cadena.proceed(peticion)</b>
+<b class="fc">&nbsp;        cadena.proceed(peticion)</b>
 &nbsp;    }
 &nbsp;}
 </code>
@@ -174,7 +175,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-12-07 12:37</div>
+    <div style="float:right;">generated on 2026-12-07 13:11</div>
 </div>
 </body>
 </html>

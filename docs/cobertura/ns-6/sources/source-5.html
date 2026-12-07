@@ -5,7 +5,7 @@
 <html id="htmlId">
 <head>
   <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
-  <title>Coverage Report > DolarApi</title>
+  <title>Coverage Report > PokeApi</title>
   <style type="text/css">
     @import "../../css/coverage.css";
     @import "../../css/idea.min.css";
@@ -22,14 +22,14 @@ Current scope:     <a href="../../index.html">all classes</a>
     <a href="../index.html">com.example.pockettrackkaiju_tea.remote</a>
 </div>
 
-<h1>Coverage Summary for Class: DolarApi (com.example.pockettrackkaiju_tea.remote)</h1>
+<h1>Coverage Summary for Class: PokeApi (com.example.pockettrackkaiju_tea.remote)</h1>
 
 <table class="coverageStats">
 <tr>
   <th class="name">Class</th>
 </tr>
 <tr>
-  <td class="name">DolarApi</td>
+  <td class="name">PokeApi</td>
 </tr>
 
 </table>
@@ -41,12 +41,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 <pre>
 <code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.remote
 &nbsp;
-&nbsp;import com.example.pockettrackkaiju_tea.model.DolarDto
+&nbsp;import com.example.pockettrackkaiju_tea.model.PokemonDto
 &nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.Path
 &nbsp;
-&nbsp;interface DolarApi {
-&nbsp;    @GET(&quot;dolar&quot;)
-&nbsp;    suspend fun obtenerDolar(): DolarDto
+&nbsp;interface PokeApi {
+&nbsp;    @GET(&quot;pokemon/{nombre}&quot;)
+&nbsp;    suspend fun obtenerPokemon(@Path(&quot;nombre&quot;) nombre: String): PokemonDto
 &nbsp;}
 </code>
 </pre>
@@ -71,7 +72,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-12-07 12:37</div>
+    <div style="float:right;">generated on 2026-12-07 13:11</div>
 </div>
 </body>
 </html>
