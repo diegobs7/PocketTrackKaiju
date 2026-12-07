@@ -1,6 +1,7 @@
 package com.example.pockettrackkaiju_tea.remote.kaiju
 
 import com.example.pockettrackkaiju_tea.util.ConfigServidor
+import com.example.pockettrackkaiju_tea.util.DireccionServidor
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -16,7 +17,7 @@ import java.util.concurrent.TimeUnit
  * @param token entrega el token JWT vigente, o null si no hay sesión (login y registro).
  */
 class KaijuClient(
-    private val config: ConfigServidor,
+    private val config: DireccionServidor,
     private val token: () -> String?
 ) {
 

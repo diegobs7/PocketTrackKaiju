@@ -7,7 +7,7 @@ import com.example.pockettrackkaiju_tea.model.FormularioLogin
 import com.example.pockettrackkaiju_tea.model.Usuario
 import com.example.pockettrackkaiju_tea.remote.ErrorBackend
 import com.example.pockettrackkaiju_tea.repository.UsuarioRepository
-import com.example.pockettrackkaiju_tea.util.ConfigServidor
+import com.example.pockettrackkaiju_tea.util.DireccionServidor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 class LoginViewModel(
     private val repository: UsuarioRepository,
     /** Dirección del backend editable desde el login. Null cuando no hay servidor (pruebas). */
-    private val servidor: ConfigServidor? = null
+    private val servidor: DireccionServidor? = null
 ) : ViewModel() {
     private val _estadoFormulario = MutableStateFlow(
         FormularioLogin(urlServidor = servidor?.urlBase() ?: "")

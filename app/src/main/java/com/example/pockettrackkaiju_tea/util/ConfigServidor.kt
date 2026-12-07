@@ -9,24 +9,24 @@ import com.example.pockettrackkaiju_tea.BuildConfig
  * el engranaje de la pantalla de login sin recompilar: la IP de la instancia de AWS cambia
  * cuando se reinicia, y el docente puede apuntar la app a un backend local.
  */
-class ConfigServidor(contexto: Context) {
+class ConfigServidor(contexto: Context) : DireccionServidor {
 
     private val preferencias =
         contexto.getSharedPreferences("config_servidor", Context.MODE_PRIVATE)
 
     /** URL base vigente, siempre con "http://" o "https://" y barra final. */
-    fun urlBase(): String =
+    override fun urlBase(): String =
         preferencias.getString(CLAVE_URL, null) ?: URL_POR_DEFECTO
 
     /** Guarda la URL si es válida y devuelve true; si no lo es, no cambia nada. */
-    fun guardar(texto: String): Boolean {
+    override fun guardar(texto: String): Boolean {
         val url = normalizar(texto) ?: return false
         preferencias.edit { putString(CLAVE_URL, url) }
         return true
     }
 
     /** Vuelve a la dirección por defecto. */
-    fun restablecer() {
+    override fun restablecer() {
         preferencias.edit { remove(CLAVE_URL) }
     }
 
