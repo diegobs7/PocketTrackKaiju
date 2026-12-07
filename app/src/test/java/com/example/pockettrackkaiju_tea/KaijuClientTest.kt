@@ -12,7 +12,7 @@ import org.junit.Before
 import org.junit.Test
 import java.util.concurrent.TimeUnit
 
-class `KaijuClientTest.kt` {
+class KaijuClientTest {
 
     private val servidorWeb = MockWebServer()
     private val otroServidorWeb = MockWebServer()
