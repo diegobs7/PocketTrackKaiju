@@ -76,7 +76,7 @@ Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app 
 1. Clonar el repositorio: `git clone https://github.com/diegobs7/PocketTrackKaiju.git`
 2. Abrir la carpeta en Android Studio y esperar el *Gradle Sync*.
 3. Conectar el celular (con depuración USB) o iniciar un emulador, y presionar **Run**.
-4. Si ya había una versión anterior instalada, se actualiza sin perder los productos ni los movimientos: la base de datos tiene migraciones (ver `database/Migraciones.kt`).
+4. Si ya había una versión anterior instalada, se actualiza sin perder los productos ni los movimientos: la base de datos tiene migraciones (ver `database/Migraciones.kt`). Se comprobó con una prueba manual: se instaló la versión con base v1, se creó un producto y un movimiento, y luego se actualizó a la v2 sin desinstalar. Los datos se conservaron y la app abrió sin errores.
 5. **Backend:** la app necesita el backend en ejecución (ver el README del repositorio del backend). La dirección por defecto se define por entorno en `app/build.gradle.kts`: debug apunta a `http://10.0.2.2:8080/` (tu computador, desde el emulador) y release lee `URL_BACKEND_RELEASE` de `gradle.properties`. Para usar otro servidor sin recompilar, en el login el **engranaje** abre el diálogo del servidor: se escribe la IP o dirección (`http://IP:8080/`) y se guarda; **Restablecer** vuelve a la dirección por defecto. El teléfono o emulador debe tener acceso de red a esa dirección y al puerto 8080. El backend crea al arrancar un administrador con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`; con él se entra y se crean los demás usuarios.
 6. Para instalar sin compilar, usar el **APK firmado** de la carpeta `entrega/`.
 
@@ -133,6 +133,6 @@ Función oculta que consume una API REST real.
 
 **Cómo probarlo:**
 1. Abrir la app y tocar 3 veces el logo del encabezado: aparece un Pokémon.
-2. Buscar `pikachu`o su número #25, u otro pokemon por nombre o número.
+2. Buscar `pikachu` o su número #25, u otro pokemon por nombre o número.
 
 ![Pokémon sorpresa](docs/pokemon-sorpresa.jpeg)
