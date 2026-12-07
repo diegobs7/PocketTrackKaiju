@@ -39,8 +39,8 @@ android {
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
             }
-    }
         }
+    }
 
     buildTypes {
         debug {
@@ -50,8 +50,7 @@ android {
             buildConfigField("String", "URL_BACKEND", "\"$urlBackendRelease\"")
             signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
