@@ -1,0 +1,246 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UsuarioRepositoryEnMemoria</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.repository</a>
+</div>
+
+<h1>Coverage Summary for Class: UsuarioRepositoryEnMemoria (com.example.pockettrackkaiju_tea.repository)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UsuarioRepositoryEnMemoria</td>
+<td class="coverageStat">
+  <span class="percent">
+    85,7%
+  </span>
+  <span class="absValue">
+    (12/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,5%
+  </span>
+  <span class="absValue">
+    (26/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91,3%
+  </span>
+  <span class="absValue">
+    (42/46)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">UsuarioRepositoryEnMemoria$Cuenta</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    86,7%
+  </span>
+  <span class="absValue">
+    (13/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,5%
+  </span>
+  <span class="absValue">
+    (26/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91,5%
+  </span>
+  <span class="absValue">
+    (43/47)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.repository
+&nbsp;
+&nbsp;import com.example.pockettrackkaiju_tea.model.Rol
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;import com.example.pockettrackkaiju_tea.remote.ErrorBackend
+&nbsp;
+<b class="fc">&nbsp;class UsuarioRepositoryEnMemoria : UsuarioRepository {</b>
+&nbsp;
+<b class="fc">&nbsp;    private class Cuenta(var usuario: Usuario, val password: String)</b>
+&nbsp;
+<b class="fc">&nbsp;    private val cuentas = mutableListOf&lt;Cuenta&gt;()</b>
+<b class="fc">&nbsp;    private var siguienteId = 1</b>
+&nbsp;    private var idSesion: Int? = null
+&nbsp;
+<b class="fc">&nbsp;    init {</b>
+<b class="fc">&nbsp;        agregar(&quot;Thomas Araya&quot;, &quot;thomas@kaiju.cl&quot;, &quot;12345678&quot;, Rol.VENDEDOR)</b>
+<b class="fc">&nbsp;        agregar(&quot;Andrés Marín&quot;, &quot;andres@kaiju.cl&quot;, &quot;12345678&quot;, Rol.ADMINISTRADOR)</b>
+<b class="fc">&nbsp;        agregar(&quot;Diego Bergeret&quot;, &quot;diego@kaiju.cl&quot;, &quot;12345678&quot;, Rol.ENCARGADO_INVENTARIO)</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private fun agregar(nombre: String, correo: String, password: String, rol: Rol): Usuario {
+<b class="fc">&nbsp;        val correoNormalizado = correo.trim().lowercase()</b>
+<b class="fc">&nbsp;        if (cuentas.any { it.usuario.correo == correoNormalizado }) {</b>
+<b class="fc">&nbsp;            throw ErrorBackend(409, &quot;Ya existe una cuenta con ese correo.&quot;)</b>
+&nbsp;        }
+<b class="fc">&nbsp;        val usuario = Usuario(siguienteId++, nombre.trim(), correoNormalizado, rol)</b>
+<b class="fc">&nbsp;        cuentas.add(Cuenta(usuario, password))</b>
+<b class="fc">&nbsp;        return usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun buscar(id: Int): Cuenta =
+<b class="fc">&nbsp;        cuentas.find { it.usuario.id == id } ?: throw ErrorBackend(404, &quot;Usuario no encontrado.&quot;)</b>
+&nbsp;
+&nbsp;    override suspend fun registrar(nombre: String, correo: String, password: String) {
+<b class="fc">&nbsp;        agregar(nombre, correo, password, Rol.VENDEDOR)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun iniciarSesion(correo: String, password: String): Usuario {
+<b class="fc">&nbsp;        val cuenta = cuentas.find {</b>
+<b class="fc">&nbsp;            it.usuario.correo == correo.trim().lowercase() &amp;&amp;</b>
+<b class="fc">&nbsp;                    it.password == password &amp;&amp;</b>
+<b class="fc">&nbsp;                    it.usuario.activo</b>
+<b class="fc">&nbsp;        } ?: throw ErrorBackend(401, &quot;Correo o contraseña incorrectos.&quot;)</b>
+<b class="fc">&nbsp;        idSesion = cuenta.usuario.id</b>
+<b class="fc">&nbsp;        return cuenta.usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun obtenerPerfil(): Usuario {
+<b class="nc">&nbsp;        val id = idSesion ?: throw ErrorBackend(401, &quot;No hay una sesión activa.&quot;)</b>
+<b class="nc">&nbsp;        return buscar(id).usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override fun cerrarSesion() {
+<b class="nc">&nbsp;        idSesion = null</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    override suspend fun listar(): List&lt;Usuario&gt; = cuentas.map { it.usuario }</b>
+&nbsp;
+&nbsp;    override suspend fun crear(nombre: String, correo: String, password: String, rol: Rol): Usuario =
+<b class="fc">&nbsp;        agregar(nombre, correo, password, rol)</b>
+&nbsp;
+&nbsp;    override suspend fun editar(id: Int, nombre: String, correo: String): Usuario {
+<b class="fc">&nbsp;        val cuenta = buscar(id)</b>
+<b class="fc">&nbsp;        val correoNormalizado = correo.trim().lowercase()</b>
+<b class="fc">&nbsp;        if (cuentas.any { it.usuario.id != id &amp;&amp; it.usuario.correo == correoNormalizado }) {</b>
+<b class="fc">&nbsp;            throw ErrorBackend(409, &quot;Ya existe una cuenta con ese correo.&quot;)</b>
+&nbsp;        }
+<b class="fc">&nbsp;        cuenta.usuario = cuenta.usuario.copy(nombre = nombre.trim(), correo = correoNormalizado)</b>
+<b class="fc">&nbsp;        return cuenta.usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun cambiarRol(id: Int, rol: Rol): Usuario {
+<b class="fc">&nbsp;        val cuenta = buscar(id)</b>
+<b class="fc">&nbsp;        cuenta.usuario = cuenta.usuario.copy(rol = rol)</b>
+<b class="fc">&nbsp;        return cuenta.usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun desactivar(id: Int) {
+<b class="fc">&nbsp;        val cuenta = buscar(id)</b>
+<b class="pc">&nbsp;        if (idSesion == id) {</b>
+<b class="nc">&nbsp;            throw ErrorBackend(409, &quot;No puedes desactivar tu propia cuenta.&quot;)</b>
+&nbsp;        }
+<b class="fc">&nbsp;        cuenta.usuario = cuenta.usuario.copy(activo = false)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun reactivar(id: Int): Usuario {
+<b class="fc">&nbsp;        val cuenta = buscar(id)</b>
+<b class="fc">&nbsp;        cuenta.usuario = cuenta.usuario.copy(activo = true)</b>
+<b class="fc">&nbsp;        return cuenta.usuario</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    override suspend fun eliminar(id: Int) {
+<b class="fc">&nbsp;        cuentas.remove(buscar(id))</b>
+<b class="pc">&nbsp;        if (idSesion == id) idSesion = null</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

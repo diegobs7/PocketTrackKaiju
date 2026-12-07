@@ -1,0 +1,157 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ProductoRepository</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.repository</a>
+</div>
+
+<h1>Coverage Summary for Class: ProductoRepository (com.example.pockettrackkaiju_tea.repository)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ProductoRepository</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ProductoRepository$cargarProductosDePrueba$1</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.repository
+&nbsp;
+&nbsp;import com.example.pockettrackkaiju_tea.database.dao.ProductoDao
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;import com.example.pockettrackkaiju_tea.util.ProductosDePrueba
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;
+<b class="fc">&nbsp;class ProductoRepository(private val dao: ProductoDao) {</b>
+&nbsp;
+<b class="fc">&nbsp;    val productos: Flow&lt;List&lt;Producto&gt;&gt; = dao.obtenerTodos()</b>
+&nbsp;
+<b class="fc">&nbsp;    suspend fun guardar(producto: Producto) = dao.insertar(producto)</b>
+&nbsp;
+<b class="fc">&nbsp;    suspend fun actualizar(producto: Producto) = dao.actualizar(producto)</b>
+&nbsp;
+<b class="fc">&nbsp;    suspend fun eliminar(producto: Producto) = dao.eliminar(producto)</b>
+&nbsp;
+&nbsp;    suspend fun cargarProductosDePrueba() {
+<b class="fc">&nbsp;        if (dao.obtenerTodos().first().isNotEmpty()) return</b>
+<b class="fc">&nbsp;        ProductosDePrueba.lista.forEach { dao.insertar(it) }</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

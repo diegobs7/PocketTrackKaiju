@@ -1,0 +1,232 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > NotificacionesStock</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.util</a>
+</div>
+
+<h1>Coverage Summary for Class: NotificacionesStock (com.example.pockettrackkaiju_tea.util)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">NotificacionesStock</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/48)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.util
+&nbsp;
+&nbsp;import android.Manifest
+&nbsp;import android.annotation.SuppressLint
+&nbsp;import android.app.NotificationChannel
+&nbsp;import android.app.NotificationManager
+&nbsp;import android.app.PendingIntent
+&nbsp;import android.content.Context
+&nbsp;import android.content.Intent
+&nbsp;import android.content.pm.PackageManager
+&nbsp;import android.net.Uri
+&nbsp;import android.os.Build
+&nbsp;import android.provider.Settings
+&nbsp;import androidx.core.app.NotificationCompat
+&nbsp;import androidx.core.app.NotificationManagerCompat
+&nbsp;import androidx.core.content.ContextCompat
+&nbsp;import com.example.pockettrackkaiju_tea.MainActivity
+&nbsp;import com.example.pockettrackkaiju_tea.R
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;
+&nbsp;/**
+&nbsp; * Notificaciones de stock bajo.
+&nbsp; *
+&nbsp; * - Canal &quot;stock_bajo&quot; (obligatorio desde Android 8).
+&nbsp; * - Permiso POST_NOTIFICATIONS en tiempo de ejecución desde Android 13.
+&nbsp; * - Una notificación por producto: si el stock sigue bajando se actualiza la misma
+&nbsp; *   (no se acumulan) y se elimina cuando el producto se repone.
+&nbsp; */
+&nbsp;object NotificacionesStock {
+&nbsp;
+&nbsp;    const val CANAL_ID = &quot;stock_bajo&quot;
+&nbsp;
+&nbsp;    fun crearCanal(contexto: Context) {
+<b class="nc">&nbsp;        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) return</b>
+<b class="nc">&nbsp;        val canal = NotificationChannel(</b>
+<b class="nc">&nbsp;            CANAL_ID,</b>
+<b class="nc">&nbsp;            &quot;Alertas de stock bajo&quot;,</b>
+<b class="nc">&nbsp;            NotificationManager.IMPORTANCE_HIGH</b>
+<b class="nc">&nbsp;        ).apply {</b>
+<b class="nc">&nbsp;            description = &quot;Avisa cuando un producto llega a su stock mínimo.&quot;</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        contexto.getSystemService(NotificationManager::class.java)</b>
+<b class="nc">&nbsp;            .createNotificationChannel(canal)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** true si la app tiene permiso (Android 13+) y las notificaciones no están bloqueadas. */
+&nbsp;    fun estanHabilitadas(contexto: Context): Boolean {
+<b class="nc">&nbsp;        val permiso = Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.TIRAMISU ||</b>
+<b class="nc">&nbsp;                ContextCompat.checkSelfPermission(</b>
+<b class="nc">&nbsp;                    contexto, Manifest.permission.POST_NOTIFICATIONS</b>
+&nbsp;                ) == PackageManager.PERMISSION_GRANTED
+<b class="nc">&nbsp;        return permiso &amp;&amp; NotificationManagerCompat.from(contexto).areNotificationsEnabled()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Envía la notificación si el producto está en alerta; la quita si ya se repuso. */
+&nbsp;    fun revisar(contexto: Context, producto: Producto) {
+<b class="nc">&nbsp;        if (producto.stockActual &lt;= producto.stockMinimo) {</b>
+<b class="nc">&nbsp;            notificarStockBajo(contexto, producto)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            cancelar(contexto, producto)</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @SuppressLint(&quot;MissingPermission&quot;)
+&nbsp;    fun notificarStockBajo(contexto: Context, producto: Producto): Boolean {
+&nbsp;        // Si el usuario rechazó el permiso no se envía nada; la app sigue funcionando
+&nbsp;        // y las alertas se ven igual en la pestaña &quot;Alertas&quot;.
+<b class="nc">&nbsp;        if (!estanHabilitadas(contexto)) return false</b>
+<b class="nc">&nbsp;        crearCanal(contexto)</b>
+&nbsp;
+<b class="nc">&nbsp;        val id = idNotificacion(producto)</b>
+<b class="nc">&nbsp;        val abrirApp = PendingIntent.getActivity(</b>
+<b class="nc">&nbsp;            contexto,</b>
+<b class="nc">&nbsp;            id,</b>
+<b class="nc">&nbsp;            Intent(contexto, MainActivity::class.java)</b>
+<b class="nc">&nbsp;                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),</b>
+<b class="nc">&nbsp;            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE</b>
+&nbsp;        )
+&nbsp;
+<b class="nc">&nbsp;        val texto = &quot;Quedan ${producto.stockActual} unidades (mínimo: ${producto.stockMinimo}).&quot;</b>
+<b class="nc">&nbsp;        val notificacion = NotificationCompat.Builder(contexto, CANAL_ID)</b>
+<b class="nc">&nbsp;            .setSmallIcon(R.drawable.ic_notificacion_stock)</b>
+<b class="nc">&nbsp;            .setContentTitle(&quot;Stock bajo: ${producto.nombre}&quot;)</b>
+<b class="nc">&nbsp;            .setContentText(texto)</b>
+<b class="nc">&nbsp;            .setStyle(NotificationCompat.BigTextStyle().bigText(&quot;${producto.codigo} · $texto&quot;))</b>
+<b class="nc">&nbsp;            .setPriority(NotificationCompat.PRIORITY_HIGH)</b>
+<b class="nc">&nbsp;            .setCategory(NotificationCompat.CATEGORY_STATUS)</b>
+<b class="nc">&nbsp;            .setContentIntent(abrirApp)</b>
+<b class="nc">&nbsp;            .setAutoCancel(true)</b>
+<b class="nc">&nbsp;            .build()</b>
+&nbsp;
+<b class="nc">&nbsp;        NotificationManagerCompat.from(contexto).notify(id, notificacion)</b>
+<b class="nc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun cancelar(contexto: Context, producto: Producto) {
+<b class="nc">&nbsp;        NotificationManagerCompat.from(contexto).cancel(idNotificacion(producto))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Abre los ajustes de notificaciones de la app (para cuando el usuario las rechazó). */
+&nbsp;    fun abrirAjustes(contexto: Context) {
+<b class="nc">&nbsp;        val intent = if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {</b>
+<b class="nc">&nbsp;            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)</b>
+<b class="nc">&nbsp;                .putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            Intent(</b>
+<b class="nc">&nbsp;                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,</b>
+<b class="nc">&nbsp;                Uri.fromParts(&quot;package&quot;, contexto.packageName, null)</b>
+&nbsp;            )
+&nbsp;        }
+<b class="nc">&nbsp;        contexto.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // El código identifica al producto incluso antes de que Room le asigne su id.
+<b class="nc">&nbsp;    private fun idNotificacion(producto: Producto): Int = producto.codigo.trim().lowercase().hashCode()</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FotosProducto</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.util</a>
+</div>
+
+<h1>Coverage Summary for Class: FotosProducto (com.example.pockettrackkaiju_tea.util)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FotosProducto</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.util
+&nbsp;
+&nbsp;import android.content.Context
+&nbsp;import android.graphics.Bitmap
+&nbsp;import android.graphics.BitmapFactory
+&nbsp;import android.graphics.Matrix
+&nbsp;import androidx.exifinterface.media.ExifInterface
+&nbsp;import java.io.File
+&nbsp;import kotlin.math.max
+&nbsp;
+&nbsp;
+&nbsp;object FotosProducto {
+&nbsp;
+&nbsp;    private fun carpeta(contexto: Context): File =
+<b class="nc">&nbsp;        File(contexto.filesDir, &quot;fotos_productos&quot;).apply { mkdirs() }</b>
+&nbsp;
+&nbsp;    fun archivo(contexto: Context, codigo: String): File {
+<b class="nc">&nbsp;        val nombreSeguro = codigo.trim().replace(Regex(&quot;[^A-Za-z0-9_-]&quot;), &quot;_&quot;)</b>
+<b class="nc">&nbsp;        return File(carpeta(contexto), &quot;$nombreSeguro.jpg&quot;)</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun eliminar(contexto: Context, codigo: String) {
+<b class="nc">&nbsp;        if (codigo.isNotBlank()) archivo(contexto, codigo).delete()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Carga la foto reducida (para no gastar memoria) y corrige su rotación. */
+<b class="nc">&nbsp;    fun cargar(contexto: Context, codigo: String, ladoMaximo: Int = 800): Bitmap? {</b>
+<b class="nc">&nbsp;        if (codigo.isBlank()) return null</b>
+<b class="nc">&nbsp;        val archivo = archivo(contexto, codigo)</b>
+<b class="nc">&nbsp;        if (!archivo.exists()) return null</b>
+&nbsp;
+<b class="nc">&nbsp;        val limites = BitmapFactory.Options().apply { inJustDecodeBounds = true }</b>
+<b class="nc">&nbsp;        BitmapFactory.decodeFile(archivo.path, limites)</b>
+&nbsp;
+<b class="nc">&nbsp;        var muestreo = 1</b>
+<b class="nc">&nbsp;        while (max(limites.outWidth, limites.outHeight) / muestreo &gt; ladoMaximo) muestreo *= 2</b>
+&nbsp;
+<b class="nc">&nbsp;        val bitmap = BitmapFactory.decodeFile(</b>
+<b class="nc">&nbsp;            archivo.path,</b>
+<b class="nc">&nbsp;            BitmapFactory.Options().apply { inSampleSize = muestreo }</b>
+<b class="nc">&nbsp;        ) ?: return null</b>
+&nbsp;
+<b class="nc">&nbsp;        val grados = try {</b>
+<b class="nc">&nbsp;            when (</b>
+<b class="nc">&nbsp;                ExifInterface(archivo.path)</b>
+<b class="nc">&nbsp;                    .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)</b>
+&nbsp;            ) {
+<b class="nc">&nbsp;                ExifInterface.ORIENTATION_ROTATE_90 -&gt; 90f</b>
+<b class="nc">&nbsp;                ExifInterface.ORIENTATION_ROTATE_180 -&gt; 180f</b>
+<b class="nc">&nbsp;                ExifInterface.ORIENTATION_ROTATE_270 -&gt; 270f</b>
+<b class="nc">&nbsp;                else -&gt; 0f</b>
+&nbsp;            }
+&nbsp;        } catch (e: Exception) {
+<b class="nc">&nbsp;            0f</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (grados == 0f) return bitmap</b>
+&nbsp;
+<b class="nc">&nbsp;        return Bitmap.createBitmap(</b>
+<b class="nc">&nbsp;            bitmap, 0, 0, bitmap.width, bitmap.height,</b>
+<b class="nc">&nbsp;            Matrix().apply { postRotate(grados) }, true</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

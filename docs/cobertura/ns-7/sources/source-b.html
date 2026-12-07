@@ -1,0 +1,132 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > KaijuDtosKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.remote.kaiju</a>
+</div>
+
+<h1>Coverage Summary for Class: KaijuDtosKt (com.example.pockettrackkaiju_tea.remote.kaiju)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">KaijuDtosKt</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.remote.kaiju
+&nbsp;
+&nbsp;/** Clases que reflejan las peticiones y respuestas del backend (/api/v1). */
+&nbsp;
+&nbsp;const val APLICACION_KAIJU = &quot;KAIJU&quot;
+&nbsp;
+&nbsp;data class LoginRequest(
+&nbsp;    val email: String,
+&nbsp;    val password: String,
+&nbsp;    val aplicacion: String = APLICACION_KAIJU
+&nbsp;)
+&nbsp;
+&nbsp;data class TokenResponse(
+&nbsp;    val accessToken: String,
+&nbsp;    val tokenType: String? = null,
+&nbsp;    val expiresIn: Long = 0
+&nbsp;)
+&nbsp;
+&nbsp;data class RegistroRequest(
+&nbsp;    val nombre: String,
+&nbsp;    val email: String,
+&nbsp;    val password: String,
+&nbsp;    val aplicacion: String = APLICACION_KAIJU
+&nbsp;)
+&nbsp;
+&nbsp;data class CrearUsuarioRequest(
+&nbsp;    val nombre: String,
+&nbsp;    val email: String,
+&nbsp;    val password: String,
+&nbsp;    val rol: String
+&nbsp;)
+&nbsp;
+&nbsp;/** El PUT reemplaza todos los datos del perfil: los campos que no se editan se reenvían tal cual. */
+&nbsp;data class ActualizarUsuarioRequest(
+&nbsp;    val nombre: String,
+&nbsp;    val email: String,
+&nbsp;    val rut: String? = null,
+&nbsp;    val apellidos: String? = null,
+&nbsp;    val telefono: String? = null,
+&nbsp;    val fechaNacimiento: String? = null,
+&nbsp;    val region: String? = null,
+&nbsp;    val direccion: String? = null
+&nbsp;)
+&nbsp;
+&nbsp;data class CambiarRolRequest(val rol: String)
+&nbsp;
+&nbsp;data class UsuarioResponse(
+&nbsp;    val id: Long,
+&nbsp;    val nombre: String,
+&nbsp;    val email: String,
+&nbsp;    val rol: String,
+&nbsp;    val aplicacion: String? = null,
+&nbsp;    val activo: Boolean = true,
+&nbsp;    val rut: String? = null,
+&nbsp;    val apellidos: String? = null,
+&nbsp;    val telefono: String? = null,
+&nbsp;    val fechaNacimiento: String? = null,
+&nbsp;    val region: String? = null,
+&nbsp;    val direccion: String? = null,
+&nbsp;    val creadoEn: String? = null
+&nbsp;)
+&nbsp;
+&nbsp;/** Cuerpo de error del backend: {&quot;status&quot;:409,&quot;error&quot;:&quot;Conflict&quot;,&quot;message&quot;:&quot;...&quot;} */
+&nbsp;data class ErrorResponse(val status: Int? = null, val message: String? = null)
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

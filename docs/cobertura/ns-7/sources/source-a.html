@@ -1,0 +1,121 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > KaijuApi</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.remote.kaiju</a>
+</div>
+
+<h1>Coverage Summary for Class: KaijuApi (com.example.pockettrackkaiju_tea.remote.kaiju)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">KaijuApi</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.remote.kaiju
+&nbsp;
+&nbsp;import retrofit2.http.Body
+&nbsp;import retrofit2.http.DELETE
+&nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.PATCH
+&nbsp;import retrofit2.http.POST
+&nbsp;import retrofit2.http.PUT
+&nbsp;import retrofit2.http.Path
+&nbsp;
+&nbsp;interface KaijuApi {
+&nbsp;
+&nbsp;    @POST(&quot;api/v1/auth/login&quot;)
+&nbsp;    suspend fun login(@Body body: LoginRequest): TokenResponse
+&nbsp;
+&nbsp;    @POST(&quot;api/v1/auth/register&quot;)
+&nbsp;    suspend fun registrar(@Body body: RegistroRequest): UsuarioResponse
+&nbsp;
+&nbsp;    @GET(&quot;api/v1/auth/me&quot;)
+&nbsp;    suspend fun perfil(): UsuarioResponse
+&nbsp;
+&nbsp;    @GET(&quot;api/v1/usuarios&quot;)
+&nbsp;    suspend fun listar(): List&lt;UsuarioResponse&gt;
+&nbsp;
+&nbsp;    @GET(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun obtener(@Path(&quot;id&quot;) id: Long): UsuarioResponse
+&nbsp;
+&nbsp;    @POST(&quot;api/v1/usuarios&quot;)
+&nbsp;    suspend fun crear(@Body body: CrearUsuarioRequest): UsuarioResponse
+&nbsp;
+&nbsp;    @PUT(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun actualizar(
+&nbsp;        @Path(&quot;id&quot;) id: Long,
+&nbsp;        @Body body: ActualizarUsuarioRequest
+&nbsp;    ): UsuarioResponse
+&nbsp;
+&nbsp;    @PATCH(&quot;api/v1/usuarios/{id}/rol&quot;)
+&nbsp;    suspend fun cambiarRol(
+&nbsp;        @Path(&quot;id&quot;) id: Long,
+&nbsp;        @Body body: CambiarRolRequest
+&nbsp;    ): UsuarioResponse
+&nbsp;
+&nbsp;    /** Desactiva la cuenta (borrado lógico): el usuario ya no puede iniciar sesión. */
+&nbsp;    @DELETE(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun desactivar(@Path(&quot;id&quot;) id: Long)
+&nbsp;
+&nbsp;    @PATCH(&quot;api/v1/usuarios/{id}/activar&quot;)
+&nbsp;    suspend fun reactivar(@Path(&quot;id&quot;) id: Long): UsuarioResponse
+&nbsp;
+&nbsp;    /** Borrado permanente (DELETE /{id} solo desactiva). */
+&nbsp;    @DELETE(&quot;api/v1/usuarios/{id}/eliminar&quot;)
+&nbsp;    suspend fun eliminar(@Path(&quot;id&quot;) id: Long)
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>
