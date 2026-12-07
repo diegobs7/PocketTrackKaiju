@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.pockettrackkaiju_tea.model.Usuario
 import com.example.pockettrackkaiju_tea.remote.ErrorBackend
 import com.example.pockettrackkaiju_tea.repository.UsuarioRepository
-import com.example.pockettrackkaiju_tea.util.SesionGuardada
+import com.example.pockettrackkaiju_tea.util.AlmacenSesion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 class SesionViewModel(
     private val repository: UsuarioRepository,
-    private val sesionGuardada: SesionGuardada
+    private val sesionGuardada: AlmacenSesion
 ) : ViewModel() {
 
     private val _usuarioActual = MutableStateFlow<Usuario?>(null)
