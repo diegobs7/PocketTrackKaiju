@@ -1,0 +1,558 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AppNavHostKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.navigation</a>
+</div>
+
+<h1>Coverage Summary for Class: AppNavHostKt (com.example.pockettrackkaiju_tea.navigation)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AppNavHostKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/61)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/114)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/183)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">AppNavHostKt$MiNavHost$3$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/62)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/122)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/190)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.navigation
+&nbsp;
+&nbsp;import android.Manifest
+&nbsp;import android.content.pm.PackageManager
+&nbsp;import android.os.Build
+&nbsp;import androidx.activity.compose.rememberLauncherForActivityResult
+&nbsp;import androidx.activity.result.contract.ActivityResultContracts
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.automirrored.filled.ArrowBack
+&nbsp;import androidx.compose.material.icons.automirrored.filled.ExitToApp
+&nbsp;import androidx.compose.material.icons.filled.Add
+&nbsp;import androidx.compose.material.icons.filled.AddAlert
+&nbsp;import androidx.compose.material.icons.filled.Home
+&nbsp;import androidx.compose.material.icons.filled.Moving
+&nbsp;import androidx.compose.material.icons.filled.Store
+&nbsp;import androidx.compose.material3.*
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.LaunchedEffect
+&nbsp;import androidx.compose.runtime.saveable.rememberSaveable
+&nbsp;import androidx.core.content.ContextCompat
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.runtime.mutableStateOf
+&nbsp;import androidx.compose.runtime.remember
+&nbsp;import androidx.compose.runtime.setValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.LocalContext
+&nbsp;import androidx.compose.ui.text.style.TextOverflow
+&nbsp;import androidx.compose.ui.unit.sp
+&nbsp;import androidx.lifecycle.viewmodel.compose.viewModel
+&nbsp;import androidx.navigation.compose.NavHost
+&nbsp;import androidx.navigation.compose.composable
+&nbsp;import androidx.navigation.compose.currentBackStackEntryAsState
+&nbsp;import androidx.navigation.compose.rememberNavController
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaAlertas
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaCatalogo
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaInicio
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaInicioSesion
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaMovimientos
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaRegistroProducto
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaRegistroUsuario
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.AppViewModelFactory
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.InventarioViewModel
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.LoginViewModel
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.SesionViewModel
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import com.example.pockettrackkaiju_tea.model.puedeAgregarProductos
+&nbsp;import com.example.pockettrackkaiju_tea.model.puedeGestionarProductos
+&nbsp;import com.example.pockettrackkaiju_tea.model.puedeVerAlertas
+&nbsp;import androidx.navigation.NavType
+&nbsp;import androidx.navigation.navArgument
+&nbsp;import androidx.compose.material.icons.filled.Group
+&nbsp;import com.example.pockettrackkaiju_tea.model.puedeGestionarUsuarios
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaUsuarios
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaDetalleProducto
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.EncabezadoKaiju
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.DialogoPokemon
+&nbsp;import com.example.pockettrackkaiju_tea.ui.screen.PantallaEditarUsuario
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.EasterEggViewModel
+&nbsp;
+<b class="nc">&nbsp;@OptIn(ExperimentalMaterial3Api::class)</b>
+&nbsp;@Composable
+&nbsp;fun MiNavHost(
+<b class="nc">&nbsp;    loginViewModel: LoginViewModel = viewModel(factory = AppViewModelFactory(LocalContext.current)),</b>
+<b class="nc">&nbsp;    sesionViewModel: SesionViewModel = viewModel(factory = AppViewModelFactory(LocalContext.current)),</b>
+<b class="nc">&nbsp;    inventarioViewModel: InventarioViewModel = viewModel(factory = AppViewModelFactory(LocalContext.current)),</b>
+<b class="nc">&nbsp;    easterEggViewModel: EasterEggViewModel = viewModel(factory = AppViewModelFactory(LocalContext.current))</b>
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val cargando by sesionViewModel.cargando.collectAsStateWithLifecycle()</b>
+<b class="nc">&nbsp;    if (cargando) {</b>
+<b class="nc">&nbsp;        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {</b>
+<b class="nc">&nbsp;            CircularProgressIndicator()</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        return</b>
+&nbsp;    }
+<b class="nc">&nbsp;    val navController = rememberNavController()</b>
+<b class="nc">&nbsp;    val backStackEntry by navController.currentBackStackEntryAsState()</b>
+<b class="nc">&nbsp;    val rutaActual = backStackEntry?.destination?.route</b>
+<b class="nc">&nbsp;    val usuario by sesionViewModel.usuarioActual.collectAsStateWithLifecycle()</b>
+<b class="nc">&nbsp;    val rol = usuario?.rol</b>
+<b class="nc">&nbsp;    val easterEgg by easterEggViewModel.uiState.collectAsStateWithLifecycle()</b>
+&nbsp;
+<b class="nc">&nbsp;    val contextoActual = LocalContext.current</b>
+<b class="nc">&nbsp;    val pedirPermisoNotificaciones = rememberLauncherForActivityResult(</b>
+<b class="nc">&nbsp;        ActivityResultContracts.RequestPermission()</b>
+<b class="nc">&nbsp;    ) { }</b>
+<b class="nc">&nbsp;    var permisoNotificacionesPedido by rememberSaveable { mutableStateOf(false) }</b>
+<b class="nc">&nbsp;    LaunchedEffect(usuario?.id) {</b>
+<b class="nc">&nbsp;        if (usuario != null &amp;&amp;</b>
+<b class="nc">&nbsp;            !permisoNotificacionesPedido &amp;&amp;</b>
+<b class="nc">&nbsp;            Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.TIRAMISU &amp;&amp;</b>
+<b class="nc">&nbsp;            ContextCompat.checkSelfPermission(</b>
+<b class="nc">&nbsp;                contextoActual, Manifest.permission.POST_NOTIFICATIONS</b>
+&nbsp;            ) != PackageManager.PERMISSION_GRANTED
+&nbsp;        ) {
+<b class="nc">&nbsp;            permisoNotificacionesPedido = true</b>
+<b class="nc">&nbsp;            pedirPermisoNotificaciones.launch(Manifest.permission.POST_NOTIFICATIONS)</b>
+&nbsp;        }
+&nbsp;    }
+<b class="nc">&nbsp;    val destinoInicial = remember {</b>
+<b class="nc">&nbsp;        if (sesionViewModel.usuarioActual.value != null) Rutas.Inicio.ruta else Rutas.InicioSesion.ruta</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    val rutasSinBarra = listOf(</b>
+<b class="nc">&nbsp;        Rutas.InicioSesion.ruta,</b>
+<b class="nc">&nbsp;        Rutas.RegistroUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.CrearUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.EditarUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.RegistroProducto.ruta,</b>
+<b class="nc">&nbsp;        Rutas.EditarProducto.ruta</b>
+&nbsp;    )
+<b class="nc">&nbsp;    val rutasConBotonAtras = listOf(</b>
+<b class="nc">&nbsp;        Rutas.RegistroUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.CrearUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.EditarUsuario.ruta,</b>
+<b class="nc">&nbsp;        Rutas.RegistroProducto.ruta,</b>
+<b class="nc">&nbsp;        Rutas.EditarProducto.ruta,</b>
+<b class="nc">&nbsp;        Rutas.DetalleProducto.ruta</b>
+&nbsp;    )
+&nbsp;
+<b class="nc">&nbsp;    val mostrarBotonAtras = rutaActual in rutasConBotonAtras</b>
+<b class="nc">&nbsp;    val mostrarBarraInferior = rutaActual != null &amp;&amp; rutaActual !in rutasSinBarra</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;    var mostrarDialogoSalir by remember { mutableStateOf(false) }</b>
+&nbsp;
+<b class="nc">&nbsp;    val navegarAPestana: (String) -&gt; Unit = { ruta -&gt;</b>
+<b class="nc">&nbsp;        navController.navigate(ruta) {</b>
+<b class="nc">&nbsp;            popUpTo(Rutas.Inicio.ruta) { saveState = true }</b>
+<b class="nc">&nbsp;            launchSingleTop = true</b>
+<b class="nc">&nbsp;            restoreState = true</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;    if (mostrarDialogoSalir) {</b>
+<b class="nc">&nbsp;        AlertDialog(</b>
+<b class="nc">&nbsp;            onDismissRequest = { mostrarDialogoSalir = false },</b>
+&nbsp;            title = { Text(&quot;Cerrar sesión&quot;) },
+&nbsp;            text = { Text(&quot;¿Estás seguro de que deseas salir de tu cuenta?&quot;) },
+<b class="nc">&nbsp;            confirmButton = {</b>
+<b class="nc">&nbsp;                TextButton(</b>
+<b class="nc">&nbsp;                    onClick = {</b>
+<b class="nc">&nbsp;                        mostrarDialogoSalir = false</b>
+<b class="nc">&nbsp;                        sesionViewModel.cerrarSesion()</b>
+<b class="nc">&nbsp;                        navController.navigate(Rutas.InicioSesion.ruta) {</b>
+<b class="nc">&nbsp;                            popUpTo(0) { inclusive = true }</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                ) {
+&nbsp;                    Text(&quot;Sí, salir&quot;, color = MaterialTheme.colorScheme.error)
+&nbsp;                }
+&nbsp;            },
+<b class="nc">&nbsp;            dismissButton = {</b>
+<b class="nc">&nbsp;                TextButton(</b>
+<b class="nc">&nbsp;                    onClick = { mostrarDialogoSalir = false }</b>
+&nbsp;                ) {
+&nbsp;                    Text(&quot;Cancelar&quot;)
+&nbsp;                }
+&nbsp;            }
+&nbsp;        )
+&nbsp;    }
+<b class="nc">&nbsp;    if (easterEgg.visible) {</b>
+<b class="nc">&nbsp;        DialogoPokemon(</b>
+<b class="nc">&nbsp;            estado = easterEgg,</b>
+<b class="nc">&nbsp;            onConsultaChange = easterEggViewModel::actualizarConsulta,</b>
+<b class="nc">&nbsp;            onBuscar = easterEggViewModel::buscar,</b>
+<b class="nc">&nbsp;            onOtroAleatorio = easterEggViewModel::otroAleatorio,</b>
+<b class="nc">&nbsp;            onCerrar = easterEggViewModel::cerrar</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    Scaffold(</b>
+<b class="nc">&nbsp;        topBar = {</b>
+<b class="nc">&nbsp;            CenterAlignedTopAppBar(</b>
+<b class="nc">&nbsp;                title = { EncabezadoKaiju(onToqueLogo = easterEggViewModel::registrarToque) },</b>
+<b class="nc">&nbsp;                navigationIcon = {</b>
+<b class="nc">&nbsp;                    if (mostrarBotonAtras) {</b>
+<b class="nc">&nbsp;                        IconButton(onClick = { navController.popBackStack() }) {</b>
+&nbsp;                            Icon(
+&nbsp;                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+&nbsp;                                contentDescription = &quot;Volver&quot;
+&nbsp;                            )
+&nbsp;                        }
+<b class="nc">&nbsp;                    } else if (mostrarBarraInferior) {</b>
+&nbsp;
+<b class="nc">&nbsp;                        IconButton(onClick = { mostrarDialogoSalir = true }) {</b>
+&nbsp;                            Icon(
+&nbsp;                                imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+&nbsp;                                contentDescription = &quot;Cerrar sesión&quot;
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                },
+<b class="nc">&nbsp;                colors = TopAppBarDefaults.topAppBarColors(</b>
+<b class="nc">&nbsp;                    containerColor = MaterialTheme.colorScheme.primary,</b>
+<b class="nc">&nbsp;                    titleContentColor = MaterialTheme.colorScheme.onPrimary,</b>
+<b class="nc">&nbsp;                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary</b>
+&nbsp;                )
+&nbsp;            )
+&nbsp;        },
+<b class="nc">&nbsp;        bottomBar = {</b>
+<b class="nc">&nbsp;            if (mostrarBarraInferior) {</b>
+<b class="nc">&nbsp;                NavigationBar {</b>
+<b class="nc">&nbsp;                    NavigationBarItem(</b>
+<b class="nc">&nbsp;                        selected = rutaActual == Rutas.Inicio.ruta,</b>
+<b class="nc">&nbsp;                        onClick = { navegarAPestana(Rutas.Inicio.ruta) },</b>
+&nbsp;                        icon = { Icon(Icons.Filled.Home, contentDescription = &quot;Inicio&quot;) },
+&nbsp;                        label = {
+&nbsp;                            Text(
+&nbsp;                                text = &quot;Inicio&quot;,
+&nbsp;                                fontSize = 10.sp,
+&nbsp;                                maxLines = 1,
+&nbsp;                                overflow = TextOverflow.Ellipsis
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;                    )
+<b class="nc">&nbsp;                    NavigationBarItem(</b>
+<b class="nc">&nbsp;                        selected = rutaActual == Rutas.Catalogo.ruta,</b>
+<b class="nc">&nbsp;                        onClick = { navegarAPestana(Rutas.Catalogo.ruta) },</b>
+&nbsp;                        icon = { Icon(Icons.Filled.Store, contentDescription = &quot;Productos&quot;) },
+&nbsp;                        label = {
+&nbsp;                            Text(
+&nbsp;                                text = &quot;Catalogo&quot;,
+&nbsp;                                fontSize = 10.sp,
+&nbsp;                                maxLines = 1,
+&nbsp;                                overflow = TextOverflow.Ellipsis
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;                    )
+<b class="nc">&nbsp;                    NavigationBarItem(</b>
+<b class="nc">&nbsp;                        selected = rutaActual == Rutas.Movimiento.ruta,</b>
+<b class="nc">&nbsp;                        onClick = { navegarAPestana(Rutas.Movimiento.ruta) },</b>
+&nbsp;                        icon = { Icon(Icons.Filled.Moving, contentDescription = &quot;Movimiento&quot;) },
+&nbsp;                        label = {
+&nbsp;                            Text(
+&nbsp;                                text = &quot;Movimiento&quot;,
+&nbsp;                                fontSize = 10.sp,
+&nbsp;                                maxLines = 1,
+&nbsp;                                overflow = TextOverflow.Ellipsis
+&nbsp;                            )
+&nbsp;                        }
+&nbsp;                    )
+<b class="nc">&nbsp;                    if(rol?.puedeVerAlertas() == true) {</b>
+<b class="nc">&nbsp;                        NavigationBarItem(</b>
+<b class="nc">&nbsp;                            selected = rutaActual == Rutas.Alerta.ruta,</b>
+<b class="nc">&nbsp;                            onClick = { navegarAPestana(Rutas.Alerta.ruta) },</b>
+&nbsp;                            icon = { Icon(Icons.Filled.AddAlert, contentDescription = &quot;Alerta&quot;) },
+&nbsp;                            label = {
+&nbsp;                                Text(
+&nbsp;                                    text = &quot;Alertas&quot;,
+&nbsp;                                    fontSize = 10.sp,
+&nbsp;                                    maxLines = 1,
+&nbsp;                                    overflow = TextOverflow.Ellipsis
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;                    }
+<b class="nc">&nbsp;                    if (rol?.puedeGestionarUsuarios() == true) {</b>
+<b class="nc">&nbsp;                        NavigationBarItem(</b>
+<b class="nc">&nbsp;                            selected = rutaActual == Rutas.Usuarios.ruta,</b>
+<b class="nc">&nbsp;                            onClick = { navegarAPestana(Rutas.Usuarios.ruta) },</b>
+&nbsp;                            icon = { Icon(Icons.Filled.Group, contentDescription = &quot;Usuarios&quot;) },
+&nbsp;                            label = {
+&nbsp;                                Text(
+&nbsp;                                    text = &quot;Usuarios&quot;,
+&nbsp;                                    fontSize = 10.sp,
+&nbsp;                                    maxLines = 1,
+&nbsp;                                    overflow = TextOverflow.Ellipsis
+&nbsp;                                )
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;        },
+<b class="nc">&nbsp;        floatingActionButton = {</b>
+<b class="nc">&nbsp;            if (rutaActual == Rutas.Catalogo.ruta &amp;&amp; rol?.puedeAgregarProductos() == true) {</b>
+<b class="nc">&nbsp;                FloatingActionButton(</b>
+<b class="nc">&nbsp;                    onClick = { navController.navigate(Rutas.RegistroProducto.ruta) }</b>
+&nbsp;                ) {
+&nbsp;                    Icon(Icons.Filled.Add, contentDescription = &quot;Agregar Producto&quot;)
+&nbsp;                }
+<b class="nc">&nbsp;            } else if (rutaActual == Rutas.Usuarios.ruta &amp;&amp; rol?.puedeGestionarUsuarios() == true) {</b>
+<b class="nc">&nbsp;                FloatingActionButton(</b>
+<b class="nc">&nbsp;                    onClick = { navController.navigate(Rutas.CrearUsuario.ruta) }</b>
+&nbsp;                ) {
+&nbsp;                    Icon(Icons.Filled.Add, contentDescription = &quot;Crear usuario&quot;)
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;    ) { padding -&gt;</b>
+&nbsp;
+<b class="nc">&nbsp;        NavHost(</b>
+<b class="nc">&nbsp;            navController = navController,</b>
+<b class="nc">&nbsp;            startDestination = destinoInicial,</b>
+<b class="nc">&nbsp;            modifier = Modifier.padding(padding),</b>
+<b class="nc">&nbsp;            enterTransition = TransicionesNavegacion.entrar,</b>
+<b class="nc">&nbsp;            exitTransition = TransicionesNavegacion.salir,</b>
+<b class="nc">&nbsp;            popEnterTransition = TransicionesNavegacion.volverEntrar,</b>
+<b class="nc">&nbsp;            popExitTransition = TransicionesNavegacion.volverSalir</b>
+<b class="nc">&nbsp;        ) {</b>
+<b class="nc">&nbsp;            composable(route = Rutas.InicioSesion.ruta) {</b>
+<b class="nc">&nbsp;                PantallaInicioSesion(</b>
+<b class="nc">&nbsp;                    viewModel = loginViewModel,</b>
+<b class="nc">&nbsp;                    onLoginExitoso = { usuarioLogueado, recordar -&gt;</b>
+<b class="nc">&nbsp;                        sesionViewModel.iniciarSesion(usuarioLogueado, recordar)</b>
+<b class="nc">&nbsp;                        navController.navigate(Rutas.Inicio.ruta) {</b>
+<b class="nc">&nbsp;                            popUpTo(Rutas.InicioSesion.ruta) { inclusive = true }</b>
+&nbsp;                        }
+&nbsp;                    },
+<b class="nc">&nbsp;                    onIrRegistro = { navController.navigate(Rutas.RegistroUsuario.ruta) }</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.RegistroUsuario.ruta) {</b>
+<b class="nc">&nbsp;                PantallaRegistroUsuario(</b>
+<b class="nc">&nbsp;                    onRegistroExitoso = { navController.popBackStack() }</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.CrearUsuario.ruta) {</b>
+<b class="nc">&nbsp;                PantallaRegistroUsuario(</b>
+<b class="nc">&nbsp;                    conSelectorDeRol = true,</b>
+<b class="nc">&nbsp;                    onRegistroExitoso = { navController.popBackStack() }</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(</b>
+<b class="nc">&nbsp;                route = Rutas.EditarUsuario.ruta,</b>
+<b class="nc">&nbsp;                arguments = listOf(navArgument(&quot;usuarioId&quot;) { type = NavType.IntType })</b>
+<b class="nc">&nbsp;            ) { entrada -&gt;</b>
+<b class="nc">&nbsp;                PantallaEditarUsuario(</b>
+<b class="nc">&nbsp;                    usuarioId = entrada.arguments?.getInt(&quot;usuarioId&quot;) ?: return@composable,</b>
+<b class="nc">&nbsp;                    onGuardadoExitoso = { navController.popBackStack() }</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(</b>
+<b class="nc">&nbsp;                route = Rutas.EditarProducto.ruta,</b>
+<b class="nc">&nbsp;                arguments = listOf(navArgument(&quot;productoId&quot;) { type = NavType.IntType })</b>
+<b class="nc">&nbsp;            ) { entrada -&gt;</b>
+<b class="nc">&nbsp;                PantallaRegistroProducto(</b>
+<b class="nc">&nbsp;                    productoId = entrada.arguments?.getInt(&quot;productoId&quot;),</b>
+<b class="nc">&nbsp;                    onRegistroExitoso = { navController.popBackStack() }</b>
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.Inicio.ruta) {</b>
+<b class="nc">&nbsp;                usuario?.let { PantallaInicio(inventarioViewModel, it) }</b>
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.Catalogo.ruta) {</b>
+<b class="nc">&nbsp;                PantallaCatalogo(</b>
+<b class="nc">&nbsp;                    viewModel = inventarioViewModel,</b>
+<b class="nc">&nbsp;                    esAdministrador = rol?.puedeGestionarProductos() == true,</b>
+<b class="nc">&nbsp;                    onEditar = { producto -&gt;</b>
+<b class="nc">&nbsp;                        navController.navigate(Rutas.EditarProducto.crearRuta(producto.id))</b>
+&nbsp;                    },
+<b class="nc">&nbsp;                    onVerDetalle = { producto -&gt;</b>
+<b class="nc">&nbsp;                        navController.navigate(Rutas.DetalleProducto.crearRuta(producto.id))</b>
+&nbsp;                    }
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(</b>
+<b class="nc">&nbsp;                route = Rutas.DetalleProducto.ruta,</b>
+<b class="nc">&nbsp;                arguments = listOf(navArgument(&quot;productoId&quot;) { type = NavType.IntType })</b>
+<b class="nc">&nbsp;            ) { entrada -&gt;</b>
+<b class="nc">&nbsp;                PantallaDetalleProducto(</b>
+<b class="nc">&nbsp;                    productoId = entrada.arguments?.getInt(&quot;productoId&quot;) ?: -1,</b>
+<b class="nc">&nbsp;                    viewModel = inventarioViewModel,</b>
+<b class="nc">&nbsp;                    puedeEditar = rol?.puedeGestionarProductos() == true,</b>
+<b class="nc">&nbsp;                    onEditar = { producto -&gt;</b>
+<b class="nc">&nbsp;                        navController.navigate(Rutas.EditarProducto.crearRuta(producto.id))</b>
+&nbsp;                    }
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.Movimiento.ruta) {</b>
+<b class="nc">&nbsp;                usuario?.let { PantallaMovimientos(inventarioViewModel, it) }</b>
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.Alerta.ruta) {</b>
+<b class="nc">&nbsp;                PantallaAlertas(inventarioViewModel)</b>
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.RegistroProducto.ruta) {</b>
+<b class="nc">&nbsp;                PantallaRegistroProducto(</b>
+<b class="nc">&nbsp;                    onRegistroExitoso = {</b>
+<b class="nc">&nbsp;                        if (!navController.popBackStack(Rutas.Catalogo.ruta, inclusive = false)) {</b>
+<b class="nc">&nbsp;                            navegarAPestana(Rutas.Catalogo.ruta)</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                )
+&nbsp;            }
+<b class="nc">&nbsp;            composable(Rutas.Usuarios.ruta) {</b>
+<b class="nc">&nbsp;                usuario?.let {</b>
+<b class="nc">&nbsp;                    PantallaUsuarios(</b>
+<b class="nc">&nbsp;                        usuarioActual = it,</b>
+<b class="nc">&nbsp;                        onEditar = { u -&gt; navController.navigate(Rutas.EditarUsuario.crearRuta(u.id)) }</b>
+&nbsp;                    )
+<b class="nc">&nbsp;                }</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > SesionViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: SesionViewModel (com.example.pockettrackkaiju_tea.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SesionViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">SesionViewModel$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (19/19)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;import com.example.pockettrackkaiju_tea.remote.ErrorBackend
+&nbsp;import com.example.pockettrackkaiju_tea.repository.UsuarioRepository
+&nbsp;import com.example.pockettrackkaiju_tea.util.AlmacenSesion
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;class SesionViewModel(
+<b class="fc">&nbsp;    private val repository: UsuarioRepository,</b>
+<b class="fc">&nbsp;    private val sesionGuardada: AlmacenSesion</b>
+<b class="fc">&nbsp;) : ViewModel() {</b>
+&nbsp;
+<b class="fc">&nbsp;    private val _usuarioActual = MutableStateFlow&lt;Usuario?&gt;(null)</b>
+<b class="fc">&nbsp;    val usuarioActual: StateFlow&lt;Usuario?&gt; = _usuarioActual.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    private val _cargando = MutableStateFlow(true)</b>
+<b class="fc">&nbsp;    val cargando: StateFlow&lt;Boolean&gt; = _cargando.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    init {</b>
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            if (sesionGuardada.obtenerUsuarioId() != null) {</b>
+&nbsp;                try {
+<b class="fc">&nbsp;                    _usuarioActual.value = repository.obtenerPerfil()</b>
+&nbsp;                } catch (e: ErrorBackend) {
+<b class="fc">&nbsp;                    sesionGuardada.borrar()</b>
+&nbsp;                }
+&nbsp;            }
+<b class="fc">&nbsp;            _cargando.value = false</b>
+&nbsp;        }
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    fun iniciarSesion(usuario: Usuario, recordar: Boolean) {
+<b class="fc">&nbsp;        _usuarioActual.value = usuario</b>
+<b class="fc">&nbsp;        if (recordar) sesionGuardada.guardar(usuario.id) else sesionGuardada.borrar()</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun cerrarSesion() {
+<b class="fc">&nbsp;        repository.cerrarSesion()</b>
+<b class="fc">&nbsp;        _usuarioActual.value = null</b>
+<b class="fc">&nbsp;        sesionGuardada.borrar()</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

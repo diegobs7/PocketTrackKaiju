@@ -1,0 +1,468 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PantallaMovimientoKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.ui.screen</a>
+</div>
+
+<h1>Coverage Summary for Class: PantallaMovimientoKt (com.example.pockettrackkaiju_tea.ui.screen)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PantallaMovimientoKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/31)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/64)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/160)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">PantallaMovimientoKt$PantallaMovimiento$4$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">PantallaMovimientoKt$WhenMappings</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/64)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/162)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.ui.screen
+&nbsp;
+&nbsp;import androidx.compose.animation.AnimatedVisibility
+&nbsp;import androidx.compose.animation.slideInVertically
+&nbsp;import androidx.compose.animation.slideOutVertically
+&nbsp;import androidx.compose.foundation.layout.Arrangement
+&nbsp;import androidx.compose.foundation.layout.Box
+&nbsp;import androidx.compose.foundation.layout.Column
+&nbsp;import androidx.compose.foundation.layout.Spacer
+&nbsp;import androidx.compose.foundation.layout.fillMaxSize
+&nbsp;import androidx.compose.foundation.layout.fillMaxWidth
+&nbsp;import androidx.compose.foundation.layout.height
+&nbsp;import androidx.compose.foundation.layout.padding
+&nbsp;import androidx.compose.foundation.layout.width
+&nbsp;import androidx.compose.foundation.rememberScrollState
+&nbsp;import androidx.compose.foundation.text.KeyboardOptions
+&nbsp;import androidx.compose.foundation.verticalScroll
+&nbsp;import androidx.compose.material.icons.Icons
+&nbsp;import androidx.compose.material.icons.filled.QrCodeScanner
+&nbsp;import androidx.compose.material3.Button
+&nbsp;import androidx.compose.material3.Icon
+&nbsp;import androidx.compose.material3.OutlinedButton
+&nbsp;import androidx.compose.material3.Card
+&nbsp;import androidx.compose.material3.CardDefaults
+&nbsp;import androidx.compose.material3.DropdownMenuItem
+&nbsp;import androidx.compose.material3.ExperimentalMaterial3Api
+&nbsp;import androidx.compose.material3.ExposedDropdownMenuAnchorType
+&nbsp;import androidx.compose.material3.ExposedDropdownMenuBox
+&nbsp;import androidx.compose.material3.ExposedDropdownMenuDefaults
+&nbsp;import androidx.compose.material3.MaterialTheme
+&nbsp;import androidx.compose.material3.OutlinedTextField
+&nbsp;import androidx.compose.material3.Text
+&nbsp;import androidx.compose.runtime.Composable
+&nbsp;import androidx.compose.runtime.LaunchedEffect
+&nbsp;import androidx.compose.runtime.getValue
+&nbsp;import androidx.compose.runtime.mutableStateOf
+&nbsp;import androidx.compose.runtime.remember
+&nbsp;import androidx.compose.runtime.setValue
+&nbsp;import androidx.compose.ui.Alignment
+&nbsp;import androidx.compose.ui.Modifier
+&nbsp;import androidx.compose.ui.platform.LocalContext
+&nbsp;import androidx.compose.ui.text.input.ImeAction
+&nbsp;import androidx.compose.ui.text.input.KeyboardCapitalization
+&nbsp;import androidx.compose.ui.text.input.KeyboardType
+&nbsp;import androidx.compose.ui.text.style.TextAlign
+&nbsp;import androidx.compose.ui.unit.dp
+&nbsp;import androidx.lifecycle.compose.collectAsStateWithLifecycle
+&nbsp;import androidx.lifecycle.viewmodel.compose.viewModel
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoMovimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;import com.example.pockettrackkaiju_tea.model.tiposDeMovimientoPermitidos
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.CamaraNativa
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.ModoCamara
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.etiquetaRol
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.AppViewModelFactory
+&nbsp;import com.example.pockettrackkaiju_tea.viewmodel.MovimientoViewModel
+&nbsp;import kotlinx.coroutines.delay
+&nbsp;import kotlin.time.Duration.Companion.seconds
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.TextoApoyoCampo
+&nbsp;import com.example.pockettrackkaiju_tea.ui.components.OpcionMenu
+&nbsp;
+<b class="nc">&nbsp;@OptIn(ExperimentalMaterial3Api::class)</b>
+&nbsp;@Composable
+&nbsp;fun PantallaMovimiento(
+&nbsp;    usuario: Usuario,
+<b class="nc">&nbsp;    viewModel: MovimientoViewModel = viewModel(factory = AppViewModelFactory(LocalContext.current))</b>
+<b class="nc">&nbsp;) {</b>
+<b class="nc">&nbsp;    val estado by viewModel.estadoFormulario.collectAsStateWithLifecycle()</b>
+<b class="nc">&nbsp;    val productos by viewModel.productos.collectAsStateWithLifecycle()</b>
+&nbsp;
+<b class="nc">&nbsp;    var menuProductoExpandido by remember { mutableStateOf(false) }</b>
+<b class="nc">&nbsp;    var menuTipoExpandido by remember { mutableStateOf(false) }</b>
+&nbsp;
+<b class="nc">&nbsp;    var mostrarMensajeExito by remember { mutableStateOf(false) }</b>
+&nbsp;
+<b class="nc">&nbsp;    var mostrarCamara by remember { mutableStateOf(false) }</b>
+<b class="nc">&nbsp;    var errorEscaneo by remember { mutableStateOf&lt;String?&gt;(null) }</b>
+&nbsp;
+<b class="nc">&nbsp;    val intentarRegistrar: () -&gt; Unit = {</b>
+<b class="nc">&nbsp;        if (viewModel.registrarMovimiento(usuario)) {</b>
+<b class="nc">&nbsp;            mostrarMensajeExito = true</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    val stockActual = estado.producto?.let { elegido -&gt;</b>
+<b class="nc">&nbsp;        productos.find { it.id == elegido.id }?.stockActual</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    if (mostrarCamara) {</b>
+<b class="nc">&nbsp;        CamaraNativa(</b>
+<b class="nc">&nbsp;            modo = ModoCamara.ESCANEAR_CODIGO,</b>
+<b class="nc">&nbsp;            onCerrar = { mostrarCamara = false },</b>
+<b class="nc">&nbsp;            onCodigoEscaneado = { codigo -&gt;</b>
+<b class="nc">&nbsp;                mostrarCamara = false</b>
+<b class="nc">&nbsp;                val encontrado = productos.find { it.codigo.equals(codigo.trim(), ignoreCase = true) }</b>
+<b class="nc">&nbsp;                if (encontrado != null) {</b>
+<b class="nc">&nbsp;                    viewModel.seleccionarProducto(encontrado)</b>
+<b class="nc">&nbsp;                    errorEscaneo = null</b>
+&nbsp;                } else {
+<b class="nc">&nbsp;                    errorEscaneo = &quot;No existe un producto con el código \&quot;${codigo.trim()}\&quot;.&quot;</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    Box(modifier = Modifier.fillMaxSize()) {</b>
+&nbsp;
+<b class="nc">&nbsp;        Column(</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .fillMaxSize()</b>
+<b class="nc">&nbsp;                .verticalScroll(rememberScrollState())</b>
+<b class="nc">&nbsp;                .padding(24.dp),</b>
+<b class="nc">&nbsp;            verticalArrangement = Arrangement.spacedBy(8.dp)</b>
+&nbsp;        ) {
+<b class="nc">&nbsp;            Text(</b>
+<b class="nc">&nbsp;                text = &quot;Registrar movimiento&quot;,</b>
+<b class="nc">&nbsp;                style = MaterialTheme.typography.headlineMedium,</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth(),</b>
+<b class="nc">&nbsp;                textAlign = TextAlign.Center</b>
+&nbsp;            )
+<b class="nc">&nbsp;            Spacer(Modifier.height(8.dp))</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;            ExposedDropdownMenuBox(</b>
+<b class="nc">&nbsp;                expanded = menuProductoExpandido,</b>
+<b class="nc">&nbsp;                onExpandedChange = { menuProductoExpandido = !menuProductoExpandido },</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;            ) {</b>
+<b class="nc">&nbsp;                OutlinedTextField(</b>
+<b class="nc">&nbsp;                    value = estado.producto?.let { &quot;${it.codigo} - ${it.nombre}&quot; } ?: &quot;Sin producto seleccionado&quot;,</b>
+<b class="nc">&nbsp;                    onValueChange = {},</b>
+<b class="nc">&nbsp;                    readOnly = true,</b>
+&nbsp;                    label = { Text(&quot;Producto&quot;) },
+<b class="nc">&nbsp;                    isError = estado.errores.errorProducto != null,</b>
+<b class="nc">&nbsp;                    supportingText = {</b>
+<b class="nc">&nbsp;                        TextoApoyoCampo(</b>
+<b class="nc">&nbsp;                            error = estado.errores.errorProducto,</b>
+<b class="nc">&nbsp;                            ayuda = stockActual?.let { &quot;Stock actual: $it&quot; }</b>
+&nbsp;                        )
+&nbsp;                    },
+<b class="nc">&nbsp;                    trailingIcon = {</b>
+<b class="nc">&nbsp;                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = menuProductoExpandido)</b>
+&nbsp;                    },
+<b class="nc">&nbsp;                    colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),</b>
+<b class="nc">&nbsp;                    modifier = Modifier</b>
+<b class="nc">&nbsp;                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)</b>
+<b class="nc">&nbsp;                        .fillMaxWidth()</b>
+&nbsp;                )
+&nbsp;
+<b class="nc">&nbsp;                ExposedDropdownMenu(</b>
+<b class="nc">&nbsp;                    expanded = menuProductoExpandido,</b>
+<b class="nc">&nbsp;                    onDismissRequest = { menuProductoExpandido = false }</b>
+<b class="nc">&nbsp;                ) {</b>
+<b class="nc">&nbsp;                    if (estado.producto != null) {</b>
+<b class="nc">&nbsp;                        DropdownMenuItem(</b>
+&nbsp;                            text = { Text(&quot;Sin producto&quot;) },
+<b class="nc">&nbsp;                            onClick = {</b>
+<b class="nc">&nbsp;                                viewModel.limpiarProducto()</b>
+<b class="nc">&nbsp;                                menuProductoExpandido = false</b>
+&nbsp;                            }
+&nbsp;                        )
+&nbsp;                    }
+<b class="nc">&nbsp;                    productos.forEach { producto -&gt;</b>
+<b class="nc">&nbsp;                        OpcionMenu(</b>
+<b class="nc">&nbsp;                            texto = &quot;${producto.codigo} - ${producto.nombre}&quot;,</b>
+<b class="nc">&nbsp;                            seleccionada = estado.producto?.id == producto.id,</b>
+<b class="nc">&nbsp;                            onClick = {</b>
+<b class="nc">&nbsp;                                viewModel.seleccionarProducto(producto)</b>
+<b class="nc">&nbsp;                                menuProductoExpandido = false</b>
+&nbsp;                            }
+&nbsp;                        )
+<b class="nc">&nbsp;                    }</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;            OutlinedButton(</b>
+<b class="nc">&nbsp;                onClick = { errorEscaneo = null; mostrarCamara = true },</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+&nbsp;            ) {
+&nbsp;                Icon(Icons.Filled.QrCodeScanner, contentDescription = null)
+&nbsp;                Spacer(Modifier.width(8.dp))
+&nbsp;                Text(&quot;Escanear código del producto&quot;)
+&nbsp;            }
+<b class="nc">&nbsp;            errorEscaneo?.let {</b>
+<b class="nc">&nbsp;                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)</b>
+<b class="nc">&nbsp;            }</b>
+&nbsp;
+<b class="nc">&nbsp;            ExposedDropdownMenuBox(</b>
+<b class="nc">&nbsp;                expanded = menuTipoExpandido,</b>
+<b class="nc">&nbsp;                onExpandedChange = { menuTipoExpandido = !menuTipoExpandido },</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+<b class="nc">&nbsp;            ) {</b>
+<b class="nc">&nbsp;                OutlinedTextField(</b>
+<b class="nc">&nbsp;                    value = estado.tipo?.let { etiquetaTipo(it) } ?: &quot;&quot;,</b>
+<b class="nc">&nbsp;                    onValueChange = {},</b>
+<b class="nc">&nbsp;                    readOnly = true,</b>
+&nbsp;                    label = { Text(&quot;Tipo de movimiento&quot;) },
+<b class="nc">&nbsp;                    isError = estado.errores.errorTipo != null,</b>
+<b class="nc">&nbsp;                    supportingText = { TextoApoyoCampo(estado.errores.errorTipo) },</b>
+<b class="nc">&nbsp;                    trailingIcon = {</b>
+<b class="nc">&nbsp;                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = menuTipoExpandido)</b>
+&nbsp;                    },
+<b class="nc">&nbsp;                    colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),</b>
+<b class="nc">&nbsp;                    modifier = Modifier</b>
+<b class="nc">&nbsp;                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)</b>
+<b class="nc">&nbsp;                        .fillMaxWidth()</b>
+&nbsp;                )
+&nbsp;
+<b class="nc">&nbsp;                ExposedDropdownMenu(</b>
+<b class="nc">&nbsp;                    expanded = menuTipoExpandido,</b>
+<b class="nc">&nbsp;                    onDismissRequest = { menuTipoExpandido = false }</b>
+<b class="nc">&nbsp;                ) {</b>
+<b class="nc">&nbsp;                    usuario.rol.tiposDeMovimientoPermitidos().forEach { tipo -&gt;</b>
+<b class="nc">&nbsp;                        OpcionMenu(</b>
+<b class="nc">&nbsp;                            texto = etiquetaTipo(tipo),</b>
+<b class="nc">&nbsp;                            seleccionada = estado.tipo == tipo,</b>
+<b class="nc">&nbsp;                            onClick = {</b>
+<b class="nc">&nbsp;                                viewModel.seleccionarTipo(tipo)</b>
+<b class="nc">&nbsp;                                menuTipoExpandido = false</b>
+&nbsp;                            }
+&nbsp;                        )
+<b class="nc">&nbsp;                    }</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            OutlinedTextField(</b>
+<b class="nc">&nbsp;                value = estado.cantidad,</b>
+<b class="nc">&nbsp;                onValueChange = viewModel::actualizarCantidad,</b>
+&nbsp;                label = { Text(&quot;Cantidad&quot;) },
+<b class="nc">&nbsp;                isError = estado.errores.errorCantidad != null,</b>
+<b class="nc">&nbsp;                supportingText = { TextoApoyoCampo(estado.errores.errorCantidad) },</b>
+<b class="nc">&nbsp;                keyboardOptions = KeyboardOptions(</b>
+<b class="nc">&nbsp;                    keyboardType = KeyboardType.Number,</b>
+<b class="nc">&nbsp;                    imeAction = ImeAction.Next</b>
+&nbsp;                ),
+<b class="nc">&nbsp;                singleLine = true,</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+&nbsp;            )
+&nbsp;
+<b class="nc">&nbsp;            OutlinedTextField(</b>
+<b class="nc">&nbsp;                value = estado.motivo,</b>
+<b class="nc">&nbsp;                onValueChange = viewModel::actualizarMotivo,</b>
+&nbsp;                label = { Text(&quot;Motivo&quot;) },
+<b class="nc">&nbsp;                isError = estado.errores.errorMotivo != null,</b>
+<b class="nc">&nbsp;                supportingText = { TextoApoyoCampo(estado.errores.errorMotivo) },</b>
+<b class="nc">&nbsp;                keyboardOptions = KeyboardOptions(</b>
+<b class="nc">&nbsp;                    capitalization = KeyboardCapitalization.Sentences,</b>
+<b class="nc">&nbsp;                    imeAction = ImeAction.Next</b>
+&nbsp;                ),
+<b class="nc">&nbsp;                minLines = 2,</b>
+<b class="nc">&nbsp;                maxLines = 4,</b>
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+&nbsp;            )
+&nbsp;
+<b class="nc">&nbsp;            OutlinedTextField(</b>
+<b class="nc">&nbsp;                value = &quot;${usuario.nombre} (${etiquetaRol(usuario.rol)})&quot;,</b>
+<b class="nc">&nbsp;                onValueChange = {},</b>
+<b class="nc">&nbsp;                readOnly = true,</b>
+&nbsp;                label = { Text(&quot;Responsable&quot;) },
+<b class="nc">&nbsp;                modifier = Modifier.fillMaxWidth()</b>
+&nbsp;            )
+&nbsp;
+<b class="nc">&nbsp;            Spacer(Modifier.height(8.dp))</b>
+&nbsp;
+<b class="nc">&nbsp;            Button(</b>
+<b class="nc">&nbsp;                onClick = intentarRegistrar,</b>
+<b class="nc">&nbsp;                modifier = Modifier</b>
+<b class="nc">&nbsp;                    .fillMaxWidth()</b>
+<b class="nc">&nbsp;                    .height(50.dp)</b>
+&nbsp;            ) {
+&nbsp;                Text(&quot;Registrar movimiento&quot;)
+&nbsp;            }
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+<b class="nc">&nbsp;        AnimatedVisibility(</b>
+<b class="nc">&nbsp;            visible = mostrarMensajeExito,</b>
+<b class="nc">&nbsp;            enter = slideInVertically(initialOffsetY = { -it }),</b>
+<b class="nc">&nbsp;            exit = slideOutVertically(targetOffsetY = { -it }),</b>
+<b class="nc">&nbsp;            modifier = Modifier</b>
+<b class="nc">&nbsp;                .align(Alignment.TopCenter)</b>
+<b class="nc">&nbsp;                .padding(top = 32.dp, start = 16.dp, end = 16.dp)</b>
+&nbsp;        ) {
+&nbsp;            Card(
+&nbsp;                colors = CardDefaults.cardColors(
+&nbsp;                    containerColor = MaterialTheme.colorScheme.primaryContainer
+&nbsp;                ),
+&nbsp;                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+&nbsp;                modifier = Modifier.fillMaxWidth()
+&nbsp;            ) {
+&nbsp;                Text(
+&nbsp;                    text = &quot;¡Movimiento registrado con éxito!&quot;,
+&nbsp;                    modifier = Modifier.padding(16.dp),
+&nbsp;                    style = MaterialTheme.typography.bodyLarge,
+&nbsp;                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+&nbsp;                    textAlign = TextAlign.Center
+&nbsp;                )
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+<b class="nc">&nbsp;    if (mostrarMensajeExito) {</b>
+<b class="nc">&nbsp;        LaunchedEffect(Unit) {</b>
+<b class="nc">&nbsp;            delay(2.seconds)</b>
+<b class="nc">&nbsp;            mostrarMensajeExito = false</b>
+&nbsp;        }
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+&nbsp;
+<b class="nc">&nbsp;fun etiquetaTipo(tipo: TipoMovimiento): String = when (tipo) {</b>
+<b class="nc">&nbsp;    TipoMovimiento.ENTRADA -&gt; &quot;Entrada&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.SALIDA_VENTA -&gt; &quot;Salida por venta&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.SALIDA_CONSUMO -&gt; &quot;Salida por consumo&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.AJUSTE -&gt; &quot;Ajuste&quot;</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

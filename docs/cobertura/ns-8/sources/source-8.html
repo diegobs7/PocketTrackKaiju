@@ -1,0 +1,104 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UsuarioRepository</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.repository</a>
+</div>
+
+<h1>Coverage Summary for Class: UsuarioRepository (com.example.pockettrackkaiju_tea.repository)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">UsuarioRepository</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.repository
+&nbsp;
+&nbsp;import com.example.pockettrackkaiju_tea.model.Rol
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;
+&nbsp;interface UsuarioRepository {
+&nbsp;
+&nbsp;    /** Crea una cuenta nueva. El servidor le asigna el rol VENDEDOR. */
+&nbsp;    suspend fun registrar(nombre: String, correo: String, password: String)
+&nbsp;
+&nbsp;    /** Inicia sesión, guarda el token y devuelve el perfil del usuario. */
+&nbsp;    suspend fun iniciarSesion(correo: String, password: String): Usuario
+&nbsp;
+&nbsp;    /** Perfil del usuario con la sesión activa, para que recuerde la sesion iniciada. */
+&nbsp;    suspend fun obtenerPerfil(): Usuario
+&nbsp;
+&nbsp;    /** Olvida el token de la sesión activa. */
+&nbsp;    fun cerrarSesion()
+&nbsp;
+&nbsp;    suspend fun listar(): List&lt;Usuario&gt;
+&nbsp;
+&nbsp;    suspend fun crear(nombre: String, correo: String, password: String, rol: Rol): Usuario
+&nbsp;
+&nbsp;    suspend fun editar(id: Int, nombre: String, correo: String): Usuario
+&nbsp;
+&nbsp;    suspend fun cambiarRol(id: Int, rol: Rol): Usuario
+&nbsp;
+&nbsp;    /** Deja al usuario sin acceso, pero conserva su cuenta. No se puede aplicar a la propia. */
+&nbsp;    suspend fun desactivar(id: Int)
+&nbsp;
+&nbsp;    /** Devuelve el acceso a un usuario desactivado. */
+&nbsp;    suspend fun reactivar(id: Int): Usuario
+&nbsp;
+&nbsp;    /** Borra la cuenta de forma permanente. */
+&nbsp;    suspend fun eliminar(id: Int)
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

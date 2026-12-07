@@ -1,0 +1,302 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > LoginViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: LoginViewModel (com.example.pockettrackkaiju_tea.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LoginViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    63,6%
+  </span>
+  <span class="absValue">
+    (7/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57,1%
+  </span>
+  <span class="absValue">
+    (16/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    58%
+  </span>
+  <span class="absValue">
+    (29/50)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">LoginViewModel$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">LoginViewModel$iniciarSesion$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    60%
+  </span>
+  <span class="absValue">
+    (6/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    61,5%
+  </span>
+  <span class="absValue">
+    (8/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57,9%
+  </span>
+  <span class="absValue">
+    (22/38)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    63,3%
+  </span>
+  <span class="absValue">
+    (38/60)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import com.example.pockettrackkaiju_tea.model.ErroresLogin
+&nbsp;import com.example.pockettrackkaiju_tea.model.FormularioLogin
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;import com.example.pockettrackkaiju_tea.remote.ErrorBackend
+&nbsp;import com.example.pockettrackkaiju_tea.repository.UsuarioRepository
+&nbsp;import com.example.pockettrackkaiju_tea.util.ConfigServidor
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;
+&nbsp;class LoginViewModel(
+<b class="fc">&nbsp;    private val repository: UsuarioRepository,</b>
+&nbsp;    /** Dirección del backend editable desde el login. Null cuando no hay servidor (pruebas). */
+<b class="fc">&nbsp;    private val servidor: ConfigServidor? = null</b>
+<b class="fc">&nbsp;) : ViewModel() {</b>
+<b class="fc">&nbsp;    private val _estadoFormulario = MutableStateFlow(</b>
+<b class="pc">&nbsp;        FormularioLogin(urlServidor = servidor?.urlBase() ?: &quot;&quot;)</b>
+&nbsp;    )
+<b class="fc">&nbsp;    val estadoFormulario: StateFlow&lt;FormularioLogin&gt; = _estadoFormulario.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    fun actualizarEmail(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(email = valor, errores = it.errores.copy(errorEmail = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarPassword(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(password = valor, errores = it.errores.copy(errorPassword = null))</b>
+&nbsp;    }
+<b class="nc">&nbsp;    fun actualizarUrlServidor(valor: String) = _estadoFormulario.update {</b>
+<b class="nc">&nbsp;        it.copy(urlServidor = valor, errores = it.errores.copy(errorServidor = null))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Valida y guarda la dirección escrita en el engranaje. Devuelve true si quedó guardada. */
+&nbsp;    fun guardarServidor(): Boolean {
+<b class="nc">&nbsp;        val config = servidor ?: return false</b>
+<b class="nc">&nbsp;        val texto = _estadoFormulario.value.urlServidor</b>
+<b class="nc">&nbsp;        if (!config.guardar(texto)) {</b>
+<b class="nc">&nbsp;            _estadoFormulario.update {</b>
+<b class="nc">&nbsp;                it.copy(</b>
+<b class="nc">&nbsp;                    errores = it.errores.copy(</b>
+<b class="nc">&nbsp;                        errorServidor = &quot;Ingresa una dirección válida, por ejemplo 54.12.34.56:8080.&quot;</b>
+&nbsp;                    )
+<b class="nc">&nbsp;                )</b>
+&nbsp;            }
+<b class="nc">&nbsp;            return false</b>
+&nbsp;        }
+<b class="nc">&nbsp;        _estadoFormulario.update {</b>
+<b class="nc">&nbsp;            it.copy(urlServidor = config.urlBase(), errores = it.errores.copy(errorServidor = null))</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Vuelve a la dirección por defecto y la deja visible en el campo. */
+&nbsp;    fun restablecerServidor() {
+<b class="nc">&nbsp;        val config = servidor ?: return</b>
+<b class="nc">&nbsp;        config.restablecer()</b>
+<b class="nc">&nbsp;        _estadoFormulario.update {</b>
+<b class="nc">&nbsp;            it.copy(urlServidor = config.urlBase(), errores = it.errores.copy(errorServidor = null))</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /** Descarta lo escrito sin guardar y muestra de nuevo la dirección vigente. */
+&nbsp;    fun cancelarEdicionServidor() {
+<b class="nc">&nbsp;        val config = servidor ?: return</b>
+<b class="nc">&nbsp;        _estadoFormulario.update {</b>
+<b class="nc">&nbsp;            it.copy(urlServidor = config.urlBase(), errores = it.errores.copy(errorServidor = null))</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun actualizarRecordarme(valor: Boolean) = _estadoFormulario.update { it.copy(recordarme = valor) }</b>
+&nbsp;
+&nbsp;    fun validarFormulario(): Boolean {
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorEmail = when {</b>
+<b class="fc">&nbsp;            estado.email.isBlank() -&gt; &quot;El correo es obligatorio.&quot;</b>
+<b class="fc">&nbsp;            !EMAIL_REGEX.matches(estado.email.trim()) -&gt; &quot;Ingresa un correo valido.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val errorPassword = when {</b>
+<b class="fc">&nbsp;            estado.password.isBlank() -&gt; &quot;La contraseña es obligatoria.&quot;</b>
+<b class="fc">&nbsp;            estado.password.length &lt; 8 -&gt; &quot;La contraseña debe tener minimo 8 caracteres&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.update {</b>
+<b class="fc">&nbsp;            it.copy(errores = ErroresLogin(errorEmail, errorPassword))</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return errorEmail == null &amp;&amp; errorPassword == null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun iniciarSesion(onExito: (Usuario, Boolean) -&gt; Unit) {
+<b class="fc">&nbsp;        if (!validarFormulario()) return</b>
+<b class="pc">&nbsp;        if (_estadoFormulario.value.cargando) return</b>
+&nbsp;
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="fc">&nbsp;        _estadoFormulario.update { it.copy(cargando = true) }</b>
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+&nbsp;            try {
+<b class="fc">&nbsp;                val usuario = repository.iniciarSesion(estado.email, estado.password)</b>
+<b class="pc">&nbsp;                _estadoFormulario.value = FormularioLogin(urlServidor = servidor?.urlBase() ?: &quot;&quot;)</b>
+<b class="fc">&nbsp;                onExito(usuario, estado.recordarme)</b>
+&nbsp;            } catch (e: ErrorBackend) {
+<b class="fc">&nbsp;                val mensaje = when {</b>
+<b class="fc">&nbsp;                    e.esCredencialesInvalidas -&gt; &quot;Correo o contraseña incorrectos.&quot;</b>
+<b class="fc">&nbsp;                    e.esSinConexion -&gt; &quot;No se pudo conectar con el servidor.&quot;</b>
+<b class="pc">&nbsp;                    else -&gt; e.message ?: &quot;No se pudo iniciar sesión.&quot;</b>
+&nbsp;                }
+<b class="fc">&nbsp;                _estadoFormulario.update {</b>
+<b class="fc">&nbsp;                    it.copy(cargando = false, errores = ErroresLogin(null, mensaje))</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private companion object {
+<b class="pc">&nbsp;        val EMAIL_REGEX = Regex(&quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

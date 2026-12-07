@@ -1,0 +1,424 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ProductoDao_Impl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.database.dao</a>
+</div>
+
+<h1>Coverage Summary for Class: ProductoDao_Impl (com.example.pockettrackkaiju_tea.database.dao)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ProductoDao_Impl</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/87)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ProductoDao_Impl$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/15)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoDao_Impl$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoDao_Impl$3</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoDao_Impl$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoDao_Impl$WhenMappings</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/23)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/34)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/122)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.database.dao
+&nbsp;
+&nbsp;import androidx.room.EntityDeleteOrUpdateAdapter
+&nbsp;import androidx.room.EntityInsertAdapter
+&nbsp;import androidx.room.RoomDatabase
+&nbsp;import androidx.room.coroutines.createFlow
+&nbsp;import androidx.room.util.getColumnIndexOrThrow
+&nbsp;import androidx.room.util.performSuspending
+&nbsp;import androidx.sqlite.SQLiteStatement
+&nbsp;import com.example.pockettrackkaiju_tea.model.CategoriaProducto
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoProducto
+&nbsp;import javax.`annotation`.processing.Generated
+&nbsp;import kotlin.IllegalArgumentException
+&nbsp;import kotlin.Int
+&nbsp;import kotlin.String
+&nbsp;import kotlin.Suppress
+&nbsp;import kotlin.Unit
+&nbsp;import kotlin.collections.List
+&nbsp;import kotlin.collections.MutableList
+&nbsp;import kotlin.collections.mutableListOf
+&nbsp;import kotlin.reflect.KClass
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;
+&nbsp;@Generated(value = [&quot;androidx.room.RoomProcessor&quot;])
+&nbsp;@Suppress(names = [&quot;UNCHECKED_CAST&quot;, &quot;DEPRECATION&quot;, &quot;REDUNDANT_PROJECTION&quot;, &quot;REMOVAL&quot;])
+<b class="nc">&nbsp;public class ProductoDao_Impl(</b>
+&nbsp;  __db: RoomDatabase,
+&nbsp;) : ProductoDao {
+&nbsp;  private val __db: RoomDatabase
+&nbsp;
+&nbsp;  private val __insertAdapterOfProducto: EntityInsertAdapter&lt;Producto&gt;
+&nbsp;
+&nbsp;  private val __deleteAdapterOfProducto: EntityDeleteOrUpdateAdapter&lt;Producto&gt;
+&nbsp;
+&nbsp;  private val __updateAdapterOfProducto: EntityDeleteOrUpdateAdapter&lt;Producto&gt;
+<b class="nc">&nbsp;  init {</b>
+<b class="nc">&nbsp;    this.__db = __db</b>
+<b class="nc">&nbsp;    this.__insertAdapterOfProducto = object : EntityInsertAdapter&lt;Producto&gt;() {</b>
+<b class="nc">&nbsp;      protected override fun createQuery(): String = &quot;INSERT OR ABORT INTO `productos` (`id`,`codigo`,`nombre`,`descripcion`,`categoria`,`tipo`,`precio`,`stockActual`,`stockMinimo`,`detalle`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?)&quot;</b>
+&nbsp;
+&nbsp;      protected override fun bind(statement: SQLiteStatement, entity: Producto) {
+<b class="nc">&nbsp;        statement.bindLong(1, entity.id.toLong())</b>
+<b class="nc">&nbsp;        statement.bindText(2, entity.codigo)</b>
+<b class="nc">&nbsp;        statement.bindText(3, entity.nombre)</b>
+<b class="nc">&nbsp;        statement.bindText(4, entity.descripcion)</b>
+<b class="nc">&nbsp;        statement.bindText(5, __CategoriaProducto_enumToString(entity.categoria))</b>
+<b class="nc">&nbsp;        statement.bindText(6, __TipoProducto_enumToString(entity.tipo))</b>
+<b class="nc">&nbsp;        statement.bindLong(7, entity.precio.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(8, entity.stockActual.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(9, entity.stockMinimo.toLong())</b>
+<b class="nc">&nbsp;        val _tmpDetalle: String? = entity.detalle</b>
+<b class="nc">&nbsp;        if (_tmpDetalle == null) {</b>
+<b class="nc">&nbsp;          statement.bindNull(10)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;          statement.bindText(10, _tmpDetalle)</b>
+&nbsp;        }
+&nbsp;      }
+&nbsp;    }
+<b class="nc">&nbsp;    this.__deleteAdapterOfProducto = object : EntityDeleteOrUpdateAdapter&lt;Producto&gt;() {</b>
+<b class="nc">&nbsp;      protected override fun createQuery(): String = &quot;DELETE FROM `productos` WHERE `id` = ?&quot;</b>
+&nbsp;
+&nbsp;      protected override fun bind(statement: SQLiteStatement, entity: Producto) {
+<b class="nc">&nbsp;        statement.bindLong(1, entity.id.toLong())</b>
+&nbsp;      }
+&nbsp;    }
+<b class="nc">&nbsp;    this.__updateAdapterOfProducto = object : EntityDeleteOrUpdateAdapter&lt;Producto&gt;() {</b>
+<b class="nc">&nbsp;      protected override fun createQuery(): String = &quot;UPDATE OR ABORT `productos` SET `id` = ?,`codigo` = ?,`nombre` = ?,`descripcion` = ?,`categoria` = ?,`tipo` = ?,`precio` = ?,`stockActual` = ?,`stockMinimo` = ?,`detalle` = ? WHERE `id` = ?&quot;</b>
+&nbsp;
+&nbsp;      protected override fun bind(statement: SQLiteStatement, entity: Producto) {
+<b class="nc">&nbsp;        statement.bindLong(1, entity.id.toLong())</b>
+<b class="nc">&nbsp;        statement.bindText(2, entity.codigo)</b>
+<b class="nc">&nbsp;        statement.bindText(3, entity.nombre)</b>
+<b class="nc">&nbsp;        statement.bindText(4, entity.descripcion)</b>
+<b class="nc">&nbsp;        statement.bindText(5, __CategoriaProducto_enumToString(entity.categoria))</b>
+<b class="nc">&nbsp;        statement.bindText(6, __TipoProducto_enumToString(entity.tipo))</b>
+<b class="nc">&nbsp;        statement.bindLong(7, entity.precio.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(8, entity.stockActual.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(9, entity.stockMinimo.toLong())</b>
+<b class="nc">&nbsp;        val _tmpDetalle: String? = entity.detalle</b>
+<b class="nc">&nbsp;        if (_tmpDetalle == null) {</b>
+<b class="nc">&nbsp;          statement.bindNull(10)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;          statement.bindText(10, _tmpDetalle)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        statement.bindLong(11, entity.id.toLong())</b>
+&nbsp;      }
+&nbsp;    }
+<b class="nc">&nbsp;  }</b>
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun insertar(producto: Producto): Unit = performSuspending(__db, false, true) { _connection -&gt;</b>
+<b class="nc">&nbsp;    __insertAdapterOfProducto.insert(_connection, producto)</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun eliminar(producto: Producto): Unit = performSuspending(__db, false, true) { _connection -&gt;</b>
+<b class="nc">&nbsp;    __deleteAdapterOfProducto.handle(_connection, producto)</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun actualizar(producto: Producto): Unit = performSuspending(__db, false, true) { _connection -&gt;</b>
+<b class="nc">&nbsp;    __updateAdapterOfProducto.handle(_connection, producto)</b>
+&nbsp;  }
+&nbsp;
+&nbsp;  public override fun obtenerTodos(): Flow&lt;List&lt;Producto&gt;&gt; {
+<b class="nc">&nbsp;    val _sql: String = &quot;SELECT * FROM productos ORDER BY nombre ASC&quot;</b>
+<b class="nc">&nbsp;    return createFlow(__db, false, arrayOf(&quot;productos&quot;)) { _connection -&gt;</b>
+<b class="nc">&nbsp;      val _stmt: SQLiteStatement = _connection.prepare(_sql)</b>
+&nbsp;      try {
+<b class="nc">&nbsp;        val _columnIndexOfId: Int = getColumnIndexOrThrow(_stmt, &quot;id&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCodigo: Int = getColumnIndexOrThrow(_stmt, &quot;codigo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfNombre: Int = getColumnIndexOrThrow(_stmt, &quot;nombre&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfDescripcion: Int = getColumnIndexOrThrow(_stmt, &quot;descripcion&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCategoria: Int = getColumnIndexOrThrow(_stmt, &quot;categoria&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfTipo: Int = getColumnIndexOrThrow(_stmt, &quot;tipo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfPrecio: Int = getColumnIndexOrThrow(_stmt, &quot;precio&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfStockActual: Int = getColumnIndexOrThrow(_stmt, &quot;stockActual&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfStockMinimo: Int = getColumnIndexOrThrow(_stmt, &quot;stockMinimo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfDetalle: Int = getColumnIndexOrThrow(_stmt, &quot;detalle&quot;)</b>
+<b class="nc">&nbsp;        val _result: MutableList&lt;Producto&gt; = mutableListOf()</b>
+<b class="nc">&nbsp;        while (_stmt.step()) {</b>
+<b class="nc">&nbsp;          val _item: Producto</b>
+<b class="nc">&nbsp;          val _tmpId: Int</b>
+<b class="nc">&nbsp;          _tmpId = _stmt.getLong(_columnIndexOfId).toInt()</b>
+<b class="nc">&nbsp;          val _tmpCodigo: String</b>
+<b class="nc">&nbsp;          _tmpCodigo = _stmt.getText(_columnIndexOfCodigo)</b>
+<b class="nc">&nbsp;          val _tmpNombre: String</b>
+<b class="nc">&nbsp;          _tmpNombre = _stmt.getText(_columnIndexOfNombre)</b>
+<b class="nc">&nbsp;          val _tmpDescripcion: String</b>
+<b class="nc">&nbsp;          _tmpDescripcion = _stmt.getText(_columnIndexOfDescripcion)</b>
+<b class="nc">&nbsp;          val _tmpCategoria: CategoriaProducto</b>
+<b class="nc">&nbsp;          _tmpCategoria = __CategoriaProducto_stringToEnum(_stmt.getText(_columnIndexOfCategoria))</b>
+<b class="nc">&nbsp;          val _tmpTipo: TipoProducto</b>
+<b class="nc">&nbsp;          _tmpTipo = __TipoProducto_stringToEnum(_stmt.getText(_columnIndexOfTipo))</b>
+<b class="nc">&nbsp;          val _tmpPrecio: Int</b>
+<b class="nc">&nbsp;          _tmpPrecio = _stmt.getLong(_columnIndexOfPrecio).toInt()</b>
+<b class="nc">&nbsp;          val _tmpStockActual: Int</b>
+<b class="nc">&nbsp;          _tmpStockActual = _stmt.getLong(_columnIndexOfStockActual).toInt()</b>
+<b class="nc">&nbsp;          val _tmpStockMinimo: Int</b>
+<b class="nc">&nbsp;          _tmpStockMinimo = _stmt.getLong(_columnIndexOfStockMinimo).toInt()</b>
+<b class="nc">&nbsp;          val _tmpDetalle: String?</b>
+<b class="nc">&nbsp;          if (_stmt.isNull(_columnIndexOfDetalle)) {</b>
+<b class="nc">&nbsp;            _tmpDetalle = null</b>
+&nbsp;          } else {
+<b class="nc">&nbsp;            _tmpDetalle = _stmt.getText(_columnIndexOfDetalle)</b>
+&nbsp;          }
+<b class="nc">&nbsp;          _item = Producto(_tmpId,_tmpCodigo,_tmpNombre,_tmpDescripcion,_tmpCategoria,_tmpTipo,_tmpPrecio,_tmpStockActual,_tmpStockMinimo,_tmpDetalle)</b>
+<b class="nc">&nbsp;          _result.add(_item)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        _result</b>
+&nbsp;      } finally {
+<b class="nc">&nbsp;        _stmt.close()</b>
+&nbsp;      }
+&nbsp;    }
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __CategoriaProducto_enumToString(_value: CategoriaProducto): String = when (_value) {</b>
+<b class="nc">&nbsp;    CategoriaProducto.ANIME -&gt; &quot;ANIME&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.VIDEOJUEGOS -&gt; &quot;VIDEOJUEGOS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.ASIAN_KAIJU -&gt; &quot;ASIAN_KAIJU&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.SERIES_PELICULAS -&gt; &quot;SERIES_PELICULAS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.COMICS -&gt; &quot;COMICS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.OTROS -&gt; &quot;OTROS&quot;</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __TipoProducto_enumToString(_value: TipoProducto): String = when (_value) {</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA -&gt; &quot;POLERA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA_MANGA_LARGA -&gt; &quot;POLERA_MANGA_LARGA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA_SIN_MANGAS -&gt; &quot;POLERA_SIN_MANGAS&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERON_CANGURO -&gt; &quot;POLERON_CANGURO&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERON_POLO -&gt; &quot;POLERON_POLO&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.CHAQUETA -&gt; &quot;CHAQUETA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.ACCESORIOS -&gt; &quot;ACCESORIOS&quot;</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __CategoriaProducto_stringToEnum(_value: String): CategoriaProducto = when (_value) {</b>
+<b class="nc">&nbsp;    &quot;ANIME&quot; -&gt; CategoriaProducto.ANIME</b>
+<b class="nc">&nbsp;    &quot;VIDEOJUEGOS&quot; -&gt; CategoriaProducto.VIDEOJUEGOS</b>
+<b class="nc">&nbsp;    &quot;ASIAN_KAIJU&quot; -&gt; CategoriaProducto.ASIAN_KAIJU</b>
+<b class="nc">&nbsp;    &quot;SERIES_PELICULAS&quot; -&gt; CategoriaProducto.SERIES_PELICULAS</b>
+<b class="nc">&nbsp;    &quot;COMICS&quot; -&gt; CategoriaProducto.COMICS</b>
+<b class="nc">&nbsp;    &quot;OTROS&quot; -&gt; CategoriaProducto.OTROS</b>
+<b class="nc">&nbsp;    else -&gt; throw IllegalArgumentException(&quot;Can&#39;t convert value to enum, unknown value: &quot; + _value)</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __TipoProducto_stringToEnum(_value: String): TipoProducto = when (_value) {</b>
+<b class="nc">&nbsp;    &quot;POLERA&quot; -&gt; TipoProducto.POLERA</b>
+<b class="nc">&nbsp;    &quot;POLERA_MANGA_LARGA&quot; -&gt; TipoProducto.POLERA_MANGA_LARGA</b>
+<b class="nc">&nbsp;    &quot;POLERA_SIN_MANGAS&quot; -&gt; TipoProducto.POLERA_SIN_MANGAS</b>
+<b class="nc">&nbsp;    &quot;POLERON_CANGURO&quot; -&gt; TipoProducto.POLERON_CANGURO</b>
+<b class="nc">&nbsp;    &quot;POLERON_POLO&quot; -&gt; TipoProducto.POLERON_POLO</b>
+<b class="nc">&nbsp;    &quot;CHAQUETA&quot; -&gt; TipoProducto.CHAQUETA</b>
+<b class="nc">&nbsp;    &quot;ACCESORIOS&quot; -&gt; TipoProducto.ACCESORIOS</b>
+<b class="nc">&nbsp;    else -&gt; throw IllegalArgumentException(&quot;Can&#39;t convert value to enum, unknown value: &quot; + _value)</b>
+&nbsp;  }
+&nbsp;
+&nbsp;  public companion object {
+<b class="nc">&nbsp;    public fun getRequiredConverters(): List&lt;KClass&lt;*&gt;&gt; = emptyList()</b>
+&nbsp;  }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

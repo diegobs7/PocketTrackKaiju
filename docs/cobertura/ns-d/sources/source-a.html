@@ -1,0 +1,418 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ProductoViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: ProductoViewModel (com.example.pockettrackkaiju_tea.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ProductoViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (69/92)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96,5%
+  </span>
+  <span class="absValue">
+    (111/115)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ProductoViewModel$cargarParaEditar$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (5/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoViewModel$crearProducto$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">ProductoViewModel$guardarCambios$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (18/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71,7%
+  </span>
+  <span class="absValue">
+    (76/106)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96,9%
+  </span>
+  <span class="absValue">
+    (127/131)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.viewmodel
+&nbsp;
+&nbsp;import android.content.Context
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import com.example.pockettrackkaiju_tea.model.CategoriaProducto
+&nbsp;import com.example.pockettrackkaiju_tea.model.ErroresProducto
+&nbsp;import com.example.pockettrackkaiju_tea.model.FormularioProducto
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoProducto
+&nbsp;import com.example.pockettrackkaiju_tea.repository.ProductoRepository
+&nbsp;import com.example.pockettrackkaiju_tea.util.NotificacionesStock
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.SharingStarted
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;import kotlinx.coroutines.flow.stateIn
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;class ProductoViewModel(
+<b class="fc">&nbsp;    private val repository: ProductoRepository,</b>
+<b class="fc">&nbsp;    private val contexto: Context? = null</b>
+<b class="fc">&nbsp;) : ViewModel() {</b>
+&nbsp;
+&nbsp;    private var productoEnEdicion: Producto? = null
+<b class="fc">&nbsp;    private val _estadoFormulario = MutableStateFlow(FormularioProducto())</b>
+<b class="fc">&nbsp;    val estadoFormulario: StateFlow&lt;FormularioProducto&gt; = _estadoFormulario.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    private val productos: StateFlow&lt;List&lt;Producto&gt;&gt; = repository.productos</b>
+<b class="fc">&nbsp;        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())</b>
+&nbsp;
+<b class="fc">&nbsp;    fun actualizarCodigo(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(codigo = valor, errores = it.errores.copy(errorCodigo = null, errorFoto = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarNombre(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(nombre = valor, errores = it.errores.copy(errorNombre = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarDescripcion(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(descripcion = valor, errores = it.errores.copy(errorDescripcion = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarCategoria(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(categoria = valor, errores = it.errores.copy(errorCategoria = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarTipo(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(tipo = valor, errores = it.errores.copy(errorTipo = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarPrecio(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(precio = valor, errores = it.errores.copy(errorPrecio = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarStockActual(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(stockActual = valor, errores = it.errores.copy(errorStockActual = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarDetalle(valor: String) = _estadoFormulario.update { it.copy(detalle = valor) }</b>
+<b class="fc">&nbsp;    fun actualizarStockMinimo(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(stockMinimo = valor, errores = it.errores.copy(errorStockMinimo = null))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun puedeTomarFoto(): Boolean {
+<b class="fc">&nbsp;        val hayCodigo = _estadoFormulario.value.codigo.isNotBlank()</b>
+<b class="fc">&nbsp;        _estadoFormulario.update {</b>
+<b class="fc">&nbsp;            it.copy(</b>
+<b class="fc">&nbsp;                errores = it.errores.copy(</b>
+<b class="fc">&nbsp;                    errorFoto = if (hayCodigo) null</b>
+<b class="fc">&nbsp;                    else &quot;Ingresa o escanea el código antes de tomar la foto.&quot;</b>
+&nbsp;                )
+<b class="fc">&nbsp;            )</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return hayCodigo</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validarFormulario(): Boolean {
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="fc">&nbsp;        val codigosExistentes = productos.value.map { it.codigo }</b>
+<b class="fc">&nbsp;        val precioNumerico = estado.precio.trim().toIntOrNull()</b>
+<b class="fc">&nbsp;        val stockNumerico = estado.stockActual.trim().toIntOrNull()</b>
+<b class="fc">&nbsp;        val stockMinimoNumerico = estado.stockMinimo.trim().toIntOrNull()</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorCodigo = when {</b>
+<b class="fc">&nbsp;            estado.codigo.isBlank() -&gt; &quot;El codigo es obligatorio.&quot;</b>
+<b class="fc">&nbsp;            productoEnEdicion == null &amp;&amp;</b>
+<b class="fc">&nbsp;                    codigosExistentes.any { it.equals(estado.codigo.trim(), ignoreCase = true) } -&gt;</b>
+<b class="fc">&nbsp;                &quot;Ya existe un producto con ese codigo.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+<b class="fc">&nbsp;        val errorNombre = if (estado.nombre.isBlank()) &quot;El nombre es obligatorio.&quot; else null</b>
+<b class="fc">&nbsp;        val errorDescripcion = if (estado.descripcion.isBlank()) &quot;La descripcion es obligatoria.&quot; else null</b>
+<b class="fc">&nbsp;        val errorCategoria = if (estado.categoria.isBlank()) &quot;La categoria es obligatoria.&quot; else null</b>
+<b class="fc">&nbsp;        val errorTipo = if (estado.tipo.isBlank()) &quot;El tipo es obligatorio.&quot; else null</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorPrecio = when {</b>
+<b class="fc">&nbsp;            estado.precio.isBlank() -&gt; &quot;El precio es obligatorio.&quot;</b>
+<b class="fc">&nbsp;            precioNumerico == null -&gt; &quot;El precio debe ser un numero entero.&quot;</b>
+<b class="fc">&nbsp;            precioNumerico &lt;= 0 -&gt; &quot;El precio debe ser mayor a 0.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+<b class="fc">&nbsp;        val errorStockActual = when {</b>
+<b class="fc">&nbsp;            estado.stockActual.isBlank() -&gt; &quot;El stock es obligatorio.&quot;</b>
+<b class="pc">&nbsp;            stockNumerico == null -&gt; &quot;El stock debe ser un numero entero.&quot;</b>
+<b class="fc">&nbsp;            stockNumerico &lt; 0 -&gt; &quot;El stock no puede ser negativo.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+<b class="fc">&nbsp;        val errorStockMinimo = when {</b>
+<b class="fc">&nbsp;            estado.stockMinimo.isBlank() -&gt; &quot;El stock minimo es obligatorio.&quot;</b>
+<b class="pc">&nbsp;            stockMinimoNumerico == null -&gt; &quot;El stock minimo debe ser un numero entero.&quot;</b>
+<b class="fc">&nbsp;            stockMinimoNumerico &lt; 0 -&gt; &quot;El stock minimo no puede ser negativo.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.update {</b>
+<b class="fc">&nbsp;            it.copy(</b>
+<b class="fc">&nbsp;                errores = ErroresProducto(</b>
+<b class="fc">&nbsp;                    errorCodigo,</b>
+<b class="fc">&nbsp;                    errorNombre,</b>
+<b class="fc">&nbsp;                    errorDescripcion,</b>
+<b class="fc">&nbsp;                    errorCategoria,</b>
+<b class="fc">&nbsp;                    errorTipo,</b>
+<b class="fc">&nbsp;                    errorPrecio,</b>
+<b class="fc">&nbsp;                    errorStockActual,</b>
+<b class="fc">&nbsp;                    errorStockMinimo</b>
+&nbsp;                )
+<b class="fc">&nbsp;            )</b>
+&nbsp;        }
+<b class="pc">&nbsp;        return errorCodigo == null &amp;&amp; errorNombre == null &amp;&amp; errorDescripcion == null &amp;&amp;</b>
+<b class="pc">&nbsp;                errorCategoria == null &amp;&amp; errorTipo == null &amp;&amp;</b>
+<b class="fc">&nbsp;                errorPrecio == null &amp;&amp; errorStockActual == null &amp;&amp; errorStockMinimo == null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun crearProducto(): Boolean {
+<b class="fc">&nbsp;        if (!validarFormulario()) return false</b>
+&nbsp;
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+&nbsp;
+<b class="pc">&nbsp;        val categoriaEnum = CategoriaProducto.entries.find { it.displayName == estado.categoria }</b>
+<b class="nc">&nbsp;            ?: CategoriaProducto.OTROS</b>
+<b class="pc">&nbsp;        val tipoEnum = TipoProducto.entries.find { it.displayName == estado.tipo }</b>
+<b class="nc">&nbsp;            ?: TipoProducto.POLERA</b>
+&nbsp;
+<b class="fc">&nbsp;        val producto = Producto(</b>
+<b class="fc">&nbsp;            codigo = estado.codigo.trim(),</b>
+<b class="fc">&nbsp;            nombre = estado.nombre.trim(),</b>
+<b class="fc">&nbsp;            descripcion = estado.descripcion.trim(),</b>
+<b class="fc">&nbsp;            categoria = categoriaEnum,</b>
+<b class="fc">&nbsp;            tipo = tipoEnum,</b>
+<b class="fc">&nbsp;            precio = estado.precio.trim().toInt(),</b>
+<b class="fc">&nbsp;            stockActual = estado.stockActual.trim().toInt(),</b>
+<b class="fc">&nbsp;            stockMinimo = estado.stockMinimo.trim().toInt(),</b>
+<b class="pc">&nbsp;            detalle = estado.detalle.trim().ifBlank { null }</b>
+&nbsp;
+&nbsp;        )
+&nbsp;
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            repository.guardar(producto)</b>
+<b class="pc">&nbsp;            contexto?.let { NotificacionesStock.revisar(it, producto) }</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.value = FormularioProducto()</b>
+<b class="fc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;    fun guardarCambios(): Boolean {
+<b class="fc">&nbsp;        val original = productoEnEdicion ?: return false</b>
+<b class="pc">&nbsp;        if (!validarFormulario()) return false</b>
+&nbsp;
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="pc">&nbsp;        val categoriaEnum = CategoriaProducto.entries.find { it.displayName == estado.categoria }</b>
+<b class="nc">&nbsp;            ?: original.categoria</b>
+<b class="pc">&nbsp;        val tipoEnum = TipoProducto.entries.find { it.displayName == estado.tipo }</b>
+<b class="nc">&nbsp;            ?: original.tipo</b>
+&nbsp;
+<b class="pc">&nbsp;        val ultimo = productos.value.find { it.id == original.id } ?: original</b>
+<b class="fc">&nbsp;        val actualizado = ultimo.copy(</b>
+<b class="fc">&nbsp;            nombre = estado.nombre.trim(),</b>
+<b class="fc">&nbsp;            descripcion = estado.descripcion.trim(),</b>
+<b class="fc">&nbsp;            categoria = categoriaEnum,</b>
+<b class="fc">&nbsp;            tipo = tipoEnum,</b>
+<b class="fc">&nbsp;            precio = estado.precio.trim().toInt(),</b>
+<b class="fc">&nbsp;            stockMinimo = estado.stockMinimo.trim().toInt(),</b>
+<b class="pc">&nbsp;            detalle = estado.detalle.trim().ifBlank { null }</b>
+&nbsp;        )
+&nbsp;
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            repository.actualizar(actualizado)</b>
+<b class="pc">&nbsp;            contexto?.let { NotificacionesStock.revisar(it, actualizado) }</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;    fun cargarParaEditar(productoId: Int) {
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="pc">&nbsp;            val producto = repository.productos.first().find { it.id == productoId } ?: return@launch</b>
+<b class="fc">&nbsp;            productoEnEdicion = producto</b>
+<b class="fc">&nbsp;            _estadoFormulario.value = FormularioProducto(</b>
+<b class="fc">&nbsp;                codigo = producto.codigo,</b>
+<b class="fc">&nbsp;                nombre = producto.nombre,</b>
+<b class="fc">&nbsp;                descripcion = producto.descripcion,</b>
+<b class="fc">&nbsp;                categoria = producto.categoria.displayName,</b>
+<b class="fc">&nbsp;                tipo = producto.tipo.displayName,</b>
+<b class="fc">&nbsp;                precio = producto.precio.toString(),</b>
+<b class="fc">&nbsp;                stockActual = producto.stockActual.toString(),</b>
+<b class="fc">&nbsp;                stockMinimo = producto.stockMinimo.toString(),</b>
+<b class="pc">&nbsp;                detalle = producto.detalle ?: &quot;&quot;</b>
+&nbsp;            )
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

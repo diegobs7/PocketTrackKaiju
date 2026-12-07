@@ -1,0 +1,328 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EditarUsuarioViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: EditarUsuarioViewModel (com.example.pockettrackkaiju_tea.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EditarUsuarioViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,7%
+  </span>
+  <span class="absValue">
+    (23/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (41/41)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">EditarUsuarioViewModel$cargarUsuario$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">EditarUsuarioViewModel$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">EditarUsuarioViewModel$guardarCambios$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    93,3%
+  </span>
+  <span class="absValue">
+    (14/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    82,5%
+  </span>
+  <span class="absValue">
+    (33/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98,3%
+  </span>
+  <span class="absValue">
+    (57/58)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import com.example.pockettrackkaiju_tea.model.ErroresEditarUsuario
+&nbsp;import com.example.pockettrackkaiju_tea.model.FormularioEditarUsuario
+&nbsp;import com.example.pockettrackkaiju_tea.model.Rol
+&nbsp;import com.example.pockettrackkaiju_tea.remote.ErrorBackend
+&nbsp;import com.example.pockettrackkaiju_tea.repository.UsuarioRepository
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;class EditarUsuarioViewModel(
+<b class="fc">&nbsp;    private val repository: UsuarioRepository</b>
+<b class="fc">&nbsp;) : ViewModel() {</b>
+&nbsp;
+<b class="fc">&nbsp;    private val _estadoFormulario = MutableStateFlow(FormularioEditarUsuario())</b>
+<b class="fc">&nbsp;    val estadoFormulario: StateFlow&lt;FormularioEditarUsuario&gt; = _estadoFormulario.asStateFlow()</b>
+&nbsp;
+&nbsp;    private var usuarioId: Int? = null
+&nbsp;    private var rolOriginal: Rol? = null
+&nbsp;
+&nbsp;    fun cargarUsuario(id: Int) {
+<b class="pc">&nbsp;        if (usuarioId == id) return</b>
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+&nbsp;            try {
+<b class="fc">&nbsp;                val usuario = repository.listar().find { it.id == id }</b>
+<b class="fc">&nbsp;                if (usuario == null) {</b>
+<b class="fc">&nbsp;                    mostrarErrorGeneral(&quot;No se encontró el usuario.&quot;)</b>
+&nbsp;                    return@launch
+&nbsp;                }
+<b class="fc">&nbsp;                usuarioId = id</b>
+<b class="fc">&nbsp;                rolOriginal = usuario.rol</b>
+<b class="fc">&nbsp;                _estadoFormulario.update {</b>
+<b class="fc">&nbsp;                    it.copy(nombre = usuario.nombre, email = usuario.correo, rol = usuario.rol)</b>
+&nbsp;                }
+&nbsp;            } catch (e: ErrorBackend) {
+<b class="fc">&nbsp;                mostrarErrorGeneral(mensajeGeneral(e))</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun actualizarNombre(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(nombre = valor, errores = it.errores.copy(errorNombre = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarEmail(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(email = valor, errores = it.errores.copy(errorEmail = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarRol(valor: Rol) = _estadoFormulario.update { it.copy(rol = valor) }</b>
+&nbsp;
+<b class="fc">&nbsp;    fun limpiarErrorGeneral() = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(errores = it.errores.copy(errorGeneral = null))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validarFormulario(): Boolean {
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorNombre = when {</b>
+<b class="fc">&nbsp;            estado.nombre.isBlank() -&gt; &quot;El nombre es obligatorio.&quot;</b>
+<b class="fc">&nbsp;            estado.nombre.length &lt; 3 -&gt; &quot;El nombre debe tener un minimo de 3 caracteres.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        val errorEmail = when {</b>
+<b class="pc">&nbsp;            estado.email.isBlank() -&gt; &quot;El correo electronico es obligatorio.&quot;</b>
+<b class="fc">&nbsp;            !EMAIL_REGEX.matches(estado.email.trim()) -&gt; &quot;Ingrese un correo valido.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.update {</b>
+<b class="fc">&nbsp;            it.copy(errores = it.errores.copy(errorNombre = errorNombre, errorEmail = errorEmail))</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return errorNombre == null &amp;&amp; errorEmail == null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun guardarCambios(onExito: () -&gt; Unit) {
+<b class="fc">&nbsp;        val id = usuarioId ?: return</b>
+<b class="pc">&nbsp;        if (_estadoFormulario.value.cargando) return</b>
+<b class="pc">&nbsp;        if (!validarFormulario()) return</b>
+&nbsp;
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="fc">&nbsp;        _estadoFormulario.update { it.copy(cargando = true) }</b>
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+&nbsp;            try {
+<b class="fc">&nbsp;                repository.editar(id, estado.nombre.trim(), estado.email.trim().lowercase())</b>
+<b class="fc">&nbsp;                if (estado.rol != rolOriginal) {</b>
+<b class="fc">&nbsp;                    repository.cambiarRol(id, estado.rol)</b>
+<b class="fc">&nbsp;                    rolOriginal = estado.rol</b>
+&nbsp;                }
+<b class="fc">&nbsp;                _estadoFormulario.update { it.copy(cargando = false) }</b>
+<b class="fc">&nbsp;                onExito()</b>
+&nbsp;            } catch (e: ErrorBackend) {
+<b class="fc">&nbsp;                _estadoFormulario.update {</b>
+<b class="fc">&nbsp;                    it.copy(cargando = false, errores = erroresDelBackend(e, it.errores))</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private fun mostrarErrorGeneral(mensaje: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(errores = it.errores.copy(errorGeneral = mensaje))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun erroresDelBackend(
+&nbsp;        e: ErrorBackend,
+&nbsp;        actuales: ErroresEditarUsuario
+<b class="fc">&nbsp;    ): ErroresEditarUsuario = when {</b>
+<b class="fc">&nbsp;        e.esCorreoRepetido -&gt; actuales.copy(errorEmail = &quot;Ya existe una cuenta con ese correo.&quot;)</b>
+<b class="fc">&nbsp;        else -&gt; actuales.copy(errorGeneral = mensajeGeneral(e))</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private fun mensajeGeneral(e: ErrorBackend): String = when {</b>
+<b class="fc">&nbsp;        e.esSinConexion -&gt; &quot;No se pudo conectar con el servidor.&quot;</b>
+<b class="fc">&nbsp;        e.esSinPermiso -&gt; &quot;No tienes permiso para editar usuarios.&quot;</b>
+<b class="pc">&nbsp;        else -&gt; e.message ?: &quot;No se pudo guardar el usuario.&quot;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private companion object {
+<b class="pc">&nbsp;        val EMAIL_REGEX = Regex(&quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

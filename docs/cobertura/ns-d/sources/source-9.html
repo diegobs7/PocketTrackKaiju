@@ -1,0 +1,300 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MovimientoViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: MovimientoViewModel (com.example.pockettrackkaiju_tea.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MovimientoViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    90,9%
+  </span>
+  <span class="absValue">
+    (10/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    77,6%
+  </span>
+  <span class="absValue">
+    (45/58)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95,8%
+  </span>
+  <span class="absValue">
+    (69/72)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">MovimientoViewModel$registrarMovimiento$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">MovimientoViewModel$WhenMappings</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    91,7%
+  </span>
+  <span class="absValue">
+    (11/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,7%
+  </span>
+  <span class="absValue">
+    (46/60)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96%
+  </span>
+  <span class="absValue">
+    (72/75)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.viewmodel
+&nbsp;
+&nbsp;import android.content.Context
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import com.example.pockettrackkaiju_tea.model.ErroresMovimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.FormularioMovimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.Movimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoMovimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.Usuario
+&nbsp;import com.example.pockettrackkaiju_tea.repository.MovimientoRepository
+&nbsp;import com.example.pockettrackkaiju_tea.repository.ProductoRepository
+&nbsp;import com.example.pockettrackkaiju_tea.util.NotificacionesStock
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.SharingStarted
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.stateIn
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;import java.text.SimpleDateFormat
+&nbsp;import java.util.Date
+&nbsp;import java.util.Locale
+&nbsp;import java.util.TimeZone
+&nbsp;
+&nbsp;class MovimientoViewModel(
+<b class="fc">&nbsp;    private val productoRepository: ProductoRepository,</b>
+<b class="fc">&nbsp;    private val movimientoRepository: MovimientoRepository,</b>
+<b class="fc">&nbsp;    private val contexto: Context? = null</b>
+<b class="fc">&nbsp;) : ViewModel() {</b>
+&nbsp;
+<b class="fc">&nbsp;    private val _estadoFormulario = MutableStateFlow(FormularioMovimiento())</b>
+<b class="fc">&nbsp;    val estadoFormulario: StateFlow&lt;FormularioMovimiento&gt; = _estadoFormulario.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    val productos: StateFlow&lt;List&lt;Producto&gt;&gt; = productoRepository.productos</b>
+<b class="fc">&nbsp;        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())</b>
+&nbsp;
+<b class="fc">&nbsp;    fun seleccionarProducto(valor: Producto) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(producto = valor, errores = it.errores.copy(errorProducto = null, errorCantidad = null))</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    fun limpiarProducto() = _estadoFormulario.update {</b>
+<b class="nc">&nbsp;        it.copy(producto = null, errores = it.errores.copy(errorProducto = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun seleccionarTipo(valor: TipoMovimiento) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(tipo = valor, errores = it.errores.copy(errorTipo = null, errorCantidad = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarCantidad(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(cantidad = valor, errores = it.errores.copy(errorCantidad = null))</b>
+&nbsp;    }
+<b class="fc">&nbsp;    fun actualizarMotivo(valor: String) = _estadoFormulario.update {</b>
+<b class="fc">&nbsp;        it.copy(motivo = valor, errores = it.errores.copy(errorMotivo = null))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun validarFormulario(): Boolean {
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="fc">&nbsp;        val cantidadNumerica = estado.cantidad.trim().toIntOrNull()</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorProducto = if (estado.producto == null) &quot;Selecciona un producto.&quot; else null</b>
+<b class="fc">&nbsp;        val errorTipo = if (estado.tipo == null) &quot;Selecciona el tipo de movimiento.&quot; else null</b>
+<b class="fc">&nbsp;        val errorMotivo = if (estado.motivo.isBlank()) &quot;El motivo es obligatorio.&quot; else null</b>
+&nbsp;
+<b class="fc">&nbsp;        val errorCantidad = when {</b>
+<b class="fc">&nbsp;            estado.cantidad.isBlank() -&gt; &quot;La cantidad es obligatoria.&quot;</b>
+<b class="fc">&nbsp;            cantidadNumerica == null -&gt; &quot;La cantidad debe ser un numero entero.&quot;</b>
+<b class="fc">&nbsp;            estado.tipo == TipoMovimiento.AJUSTE &amp;&amp; cantidadNumerica == 0 -&gt;</b>
+<b class="fc">&nbsp;                &quot;El ajuste no puede ser 0.&quot;</b>
+<b class="fc">&nbsp;            estado.tipo != TipoMovimiento.AJUSTE &amp;&amp; cantidadNumerica &lt;= 0 -&gt;</b>
+<b class="fc">&nbsp;                &quot;La cantidad debe ser mayor a 0.&quot;</b>
+<b class="fc">&nbsp;            else -&gt; errorDeStock(estado, cantidadNumerica)</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.update {</b>
+<b class="fc">&nbsp;            it.copy(</b>
+<b class="fc">&nbsp;                errores = ErroresMovimiento(</b>
+<b class="fc">&nbsp;                    errorProducto,</b>
+<b class="fc">&nbsp;                    errorTipo,</b>
+<b class="fc">&nbsp;                    errorCantidad,</b>
+<b class="fc">&nbsp;                    errorMotivo</b>
+&nbsp;                )
+<b class="fc">&nbsp;            )</b>
+&nbsp;        }
+<b class="pc">&nbsp;        return errorProducto == null &amp;&amp; errorTipo == null &amp;&amp;</b>
+<b class="fc">&nbsp;                errorCantidad == null &amp;&amp; errorMotivo == null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun registrarMovimiento(responsable: Usuario): Boolean {
+<b class="fc">&nbsp;        if (!validarFormulario()) return false</b>
+&nbsp;
+<b class="fc">&nbsp;        val estado = _estadoFormulario.value</b>
+<b class="pc">&nbsp;        val producto = estado.producto ?: return false</b>
+<b class="pc">&nbsp;        val tipo = estado.tipo ?: return false</b>
+<b class="fc">&nbsp;        val cantidad = estado.cantidad.trim().toInt()</b>
+&nbsp;
+<b class="pc">&nbsp;        val productoActual = productos.value.find { it.id == producto.id } ?: producto</b>
+<b class="fc">&nbsp;        val nuevoStock = productoActual.stockActual + efectoEnStock(tipo, cantidad)</b>
+&nbsp;
+<b class="fc">&nbsp;        val movimiento = Movimiento(</b>
+<b class="fc">&nbsp;            codigoProducto = producto.codigo,</b>
+<b class="fc">&nbsp;            tipo = tipo,</b>
+<b class="fc">&nbsp;            cantidad = cantidad,</b>
+<b class="fc">&nbsp;            motivo = estado.motivo.trim(),</b>
+<b class="fc">&nbsp;            fecha = fechaActual(),</b>
+<b class="fc">&nbsp;            responsable = responsable.nombre,</b>
+<b class="fc">&nbsp;            responsableId = responsable.id</b>
+&nbsp;        )
+&nbsp;
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            val productoActualizado = productoActual.copy(stockActual = nuevoStock)</b>
+<b class="fc">&nbsp;            movimientoRepository.registrarConStock(movimiento, productoActualizado)</b>
+<b class="pc">&nbsp;            contexto?.let { NotificacionesStock.revisar(it, productoActualizado) }</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        _estadoFormulario.value = FormularioMovimiento()</b>
+<b class="fc">&nbsp;        return true</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun errorDeStock(estado: FormularioMovimiento, cantidad: Int): String? {
+<b class="pc">&nbsp;        val producto = estado.producto ?: return null</b>
+<b class="pc">&nbsp;        val tipo = estado.tipo ?: return null</b>
+<b class="pc">&nbsp;        val stockActual = productos.value.find { it.id == producto.id }?.stockActual</b>
+<b class="nc">&nbsp;            ?: producto.stockActual</b>
+&nbsp;
+<b class="fc">&nbsp;        return if (stockActual + efectoEnStock(tipo, cantidad) &lt; 0) {</b>
+<b class="fc">&nbsp;            &quot;No hay esa cantidad disponible. Stock actual: $stockActual&quot;</b>
+<b class="fc">&nbsp;        } else null</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private fun efectoEnStock(tipo: TipoMovimiento, cantidad: Int): Int = when (tipo) {</b>
+<b class="fc">&nbsp;        TipoMovimiento.ENTRADA, TipoMovimiento.AJUSTE -&gt; cantidad</b>
+<b class="fc">&nbsp;        TipoMovimiento.SALIDA_VENTA, TipoMovimiento.SALIDA_CONSUMO -&gt; -cantidad</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun fechaActual(): String =
+<b class="fc">&nbsp;        SimpleDateFormat(&quot;dd/MM/yyyy HH:mm&quot;, Locale.getDefault()).apply {</b>
+<b class="fc">&nbsp;            timeZone = TimeZone.getTimeZone(&quot;America/Santiago&quot;)</b>
+<b class="fc">&nbsp;        }.format(Date())</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>

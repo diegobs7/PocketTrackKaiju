@@ -1,0 +1,431 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MovimientoDao_Impl</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.pockettrackkaiju_tea.database.dao</a>
+</div>
+
+<h1>Coverage Summary for Class: MovimientoDao_Impl (com.example.pockettrackkaiju_tea.database.dao)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MovimientoDao_Impl</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/107)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">MovimientoDao_Impl$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/10)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">MovimientoDao_Impl$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">MovimientoDao_Impl$Companion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">MovimientoDao_Impl$registrarConStock$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">MovimientoDao_Impl$WhenMappings</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/27)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/135)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.database.dao
+&nbsp;
+&nbsp;import androidx.room.EntityDeleteOrUpdateAdapter
+&nbsp;import androidx.room.EntityInsertAdapter
+&nbsp;import androidx.room.RoomDatabase
+&nbsp;import androidx.room.coroutines.createFlow
+&nbsp;import androidx.room.util.getColumnIndexOrThrow
+&nbsp;import androidx.room.util.performInTransactionSuspending
+&nbsp;import androidx.room.util.performSuspending
+&nbsp;import androidx.sqlite.SQLiteStatement
+&nbsp;import com.example.pockettrackkaiju_tea.model.CategoriaProducto
+&nbsp;import com.example.pockettrackkaiju_tea.model.Movimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.Producto
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoMovimiento
+&nbsp;import com.example.pockettrackkaiju_tea.model.TipoProducto
+&nbsp;import javax.`annotation`.processing.Generated
+&nbsp;import kotlin.IllegalArgumentException
+&nbsp;import kotlin.Int
+&nbsp;import kotlin.String
+&nbsp;import kotlin.Suppress
+&nbsp;import kotlin.Unit
+&nbsp;import kotlin.collections.List
+&nbsp;import kotlin.collections.MutableList
+&nbsp;import kotlin.collections.mutableListOf
+&nbsp;import kotlin.reflect.KClass
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;
+&nbsp;@Generated(value = [&quot;androidx.room.RoomProcessor&quot;])
+&nbsp;@Suppress(names = [&quot;UNCHECKED_CAST&quot;, &quot;DEPRECATION&quot;, &quot;REDUNDANT_PROJECTION&quot;, &quot;REMOVAL&quot;])
+<b class="nc">&nbsp;public class MovimientoDao_Impl(</b>
+&nbsp;  __db: RoomDatabase,
+&nbsp;) : MovimientoDao {
+&nbsp;  private val __db: RoomDatabase
+&nbsp;
+&nbsp;  private val __insertAdapterOfMovimiento: EntityInsertAdapter&lt;Movimiento&gt;
+&nbsp;
+&nbsp;  private val __updateAdapterOfProducto: EntityDeleteOrUpdateAdapter&lt;Producto&gt;
+<b class="nc">&nbsp;  init {</b>
+<b class="nc">&nbsp;    this.__db = __db</b>
+<b class="nc">&nbsp;    this.__insertAdapterOfMovimiento = object : EntityInsertAdapter&lt;Movimiento&gt;() {</b>
+<b class="nc">&nbsp;      protected override fun createQuery(): String = &quot;INSERT OR ABORT INTO `movimientos` (`id`,`codigoProducto`,`tipo`,`cantidad`,`motivo`,`fecha`,`responsable`,`responsableId`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)&quot;</b>
+&nbsp;
+&nbsp;      protected override fun bind(statement: SQLiteStatement, entity: Movimiento) {
+<b class="nc">&nbsp;        statement.bindLong(1, entity.id.toLong())</b>
+<b class="nc">&nbsp;        statement.bindText(2, entity.codigoProducto)</b>
+<b class="nc">&nbsp;        statement.bindText(3, __TipoMovimiento_enumToString(entity.tipo))</b>
+<b class="nc">&nbsp;        statement.bindLong(4, entity.cantidad.toLong())</b>
+<b class="nc">&nbsp;        statement.bindText(5, entity.motivo)</b>
+<b class="nc">&nbsp;        statement.bindText(6, entity.fecha)</b>
+<b class="nc">&nbsp;        statement.bindText(7, entity.responsable)</b>
+<b class="nc">&nbsp;        statement.bindLong(8, entity.responsableId.toLong())</b>
+&nbsp;      }
+&nbsp;    }
+<b class="nc">&nbsp;    this.__updateAdapterOfProducto = object : EntityDeleteOrUpdateAdapter&lt;Producto&gt;() {</b>
+<b class="nc">&nbsp;      protected override fun createQuery(): String = &quot;UPDATE OR ABORT `productos` SET `id` = ?,`codigo` = ?,`nombre` = ?,`descripcion` = ?,`categoria` = ?,`tipo` = ?,`precio` = ?,`stockActual` = ?,`stockMinimo` = ?,`detalle` = ? WHERE `id` = ?&quot;</b>
+&nbsp;
+&nbsp;      protected override fun bind(statement: SQLiteStatement, entity: Producto) {
+<b class="nc">&nbsp;        statement.bindLong(1, entity.id.toLong())</b>
+<b class="nc">&nbsp;        statement.bindText(2, entity.codigo)</b>
+<b class="nc">&nbsp;        statement.bindText(3, entity.nombre)</b>
+<b class="nc">&nbsp;        statement.bindText(4, entity.descripcion)</b>
+<b class="nc">&nbsp;        statement.bindText(5, __CategoriaProducto_enumToString(entity.categoria))</b>
+<b class="nc">&nbsp;        statement.bindText(6, __TipoProducto_enumToString(entity.tipo))</b>
+<b class="nc">&nbsp;        statement.bindLong(7, entity.precio.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(8, entity.stockActual.toLong())</b>
+<b class="nc">&nbsp;        statement.bindLong(9, entity.stockMinimo.toLong())</b>
+<b class="nc">&nbsp;        val _tmpDetalle: String? = entity.detalle</b>
+<b class="nc">&nbsp;        if (_tmpDetalle == null) {</b>
+<b class="nc">&nbsp;          statement.bindNull(10)</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;          statement.bindText(10, _tmpDetalle)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        statement.bindLong(11, entity.id.toLong())</b>
+&nbsp;      }
+&nbsp;    }
+<b class="nc">&nbsp;  }</b>
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun insertar(movimiento: Movimiento): Unit = performSuspending(__db, false, true) { _connection -&gt;</b>
+<b class="nc">&nbsp;    __insertAdapterOfMovimiento.insert(_connection, movimiento)</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun actualizarProducto(producto: Producto): Unit = performSuspending(__db, false, true) { _connection -&gt;</b>
+<b class="nc">&nbsp;    __updateAdapterOfProducto.handle(_connection, producto)</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  public override suspend fun registrarConStock(movimiento: Movimiento, producto: Producto): Unit = performInTransactionSuspending(__db) {</b>
+<b class="nc">&nbsp;    super@MovimientoDao_Impl.registrarConStock(movimiento, producto)</b>
+&nbsp;  }
+&nbsp;
+&nbsp;  public override fun obtenerTodos(): Flow&lt;List&lt;Movimiento&gt;&gt; {
+<b class="nc">&nbsp;    val _sql: String = &quot;SELECT * FROM movimientos ORDER BY id DESC&quot;</b>
+<b class="nc">&nbsp;    return createFlow(__db, false, arrayOf(&quot;movimientos&quot;)) { _connection -&gt;</b>
+<b class="nc">&nbsp;      val _stmt: SQLiteStatement = _connection.prepare(_sql)</b>
+&nbsp;      try {
+<b class="nc">&nbsp;        val _columnIndexOfId: Int = getColumnIndexOrThrow(_stmt, &quot;id&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCodigoProducto: Int = getColumnIndexOrThrow(_stmt, &quot;codigoProducto&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfTipo: Int = getColumnIndexOrThrow(_stmt, &quot;tipo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCantidad: Int = getColumnIndexOrThrow(_stmt, &quot;cantidad&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfMotivo: Int = getColumnIndexOrThrow(_stmt, &quot;motivo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfFecha: Int = getColumnIndexOrThrow(_stmt, &quot;fecha&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfResponsable: Int = getColumnIndexOrThrow(_stmt, &quot;responsable&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfResponsableId: Int = getColumnIndexOrThrow(_stmt, &quot;responsableId&quot;)</b>
+<b class="nc">&nbsp;        val _result: MutableList&lt;Movimiento&gt; = mutableListOf()</b>
+<b class="nc">&nbsp;        while (_stmt.step()) {</b>
+<b class="nc">&nbsp;          val _item: Movimiento</b>
+<b class="nc">&nbsp;          val _tmpId: Int</b>
+<b class="nc">&nbsp;          _tmpId = _stmt.getLong(_columnIndexOfId).toInt()</b>
+<b class="nc">&nbsp;          val _tmpCodigoProducto: String</b>
+<b class="nc">&nbsp;          _tmpCodigoProducto = _stmt.getText(_columnIndexOfCodigoProducto)</b>
+<b class="nc">&nbsp;          val _tmpTipo: TipoMovimiento</b>
+<b class="nc">&nbsp;          _tmpTipo = __TipoMovimiento_stringToEnum(_stmt.getText(_columnIndexOfTipo))</b>
+<b class="nc">&nbsp;          val _tmpCantidad: Int</b>
+<b class="nc">&nbsp;          _tmpCantidad = _stmt.getLong(_columnIndexOfCantidad).toInt()</b>
+<b class="nc">&nbsp;          val _tmpMotivo: String</b>
+<b class="nc">&nbsp;          _tmpMotivo = _stmt.getText(_columnIndexOfMotivo)</b>
+<b class="nc">&nbsp;          val _tmpFecha: String</b>
+<b class="nc">&nbsp;          _tmpFecha = _stmt.getText(_columnIndexOfFecha)</b>
+<b class="nc">&nbsp;          val _tmpResponsable: String</b>
+<b class="nc">&nbsp;          _tmpResponsable = _stmt.getText(_columnIndexOfResponsable)</b>
+<b class="nc">&nbsp;          val _tmpResponsableId: Int</b>
+<b class="nc">&nbsp;          _tmpResponsableId = _stmt.getLong(_columnIndexOfResponsableId).toInt()</b>
+<b class="nc">&nbsp;          _item = Movimiento(_tmpId,_tmpCodigoProducto,_tmpTipo,_tmpCantidad,_tmpMotivo,_tmpFecha,_tmpResponsable,_tmpResponsableId)</b>
+<b class="nc">&nbsp;          _result.add(_item)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        _result</b>
+&nbsp;      } finally {
+<b class="nc">&nbsp;        _stmt.close()</b>
+&nbsp;      }
+&nbsp;    }
+&nbsp;  }
+&nbsp;
+&nbsp;  public override fun obtenerPorProducto(codigo: String): Flow&lt;List&lt;Movimiento&gt;&gt; {
+<b class="nc">&nbsp;    val _sql: String = &quot;SELECT * FROM movimientos WHERE codigoProducto = ? ORDER BY id DESC&quot;</b>
+<b class="nc">&nbsp;    return createFlow(__db, false, arrayOf(&quot;movimientos&quot;)) { _connection -&gt;</b>
+<b class="nc">&nbsp;      val _stmt: SQLiteStatement = _connection.prepare(_sql)</b>
+&nbsp;      try {
+<b class="nc">&nbsp;        var _argIndex: Int = 1</b>
+<b class="nc">&nbsp;        _stmt.bindText(_argIndex, codigo)</b>
+<b class="nc">&nbsp;        val _columnIndexOfId: Int = getColumnIndexOrThrow(_stmt, &quot;id&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCodigoProducto: Int = getColumnIndexOrThrow(_stmt, &quot;codigoProducto&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfTipo: Int = getColumnIndexOrThrow(_stmt, &quot;tipo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfCantidad: Int = getColumnIndexOrThrow(_stmt, &quot;cantidad&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfMotivo: Int = getColumnIndexOrThrow(_stmt, &quot;motivo&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfFecha: Int = getColumnIndexOrThrow(_stmt, &quot;fecha&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfResponsable: Int = getColumnIndexOrThrow(_stmt, &quot;responsable&quot;)</b>
+<b class="nc">&nbsp;        val _columnIndexOfResponsableId: Int = getColumnIndexOrThrow(_stmt, &quot;responsableId&quot;)</b>
+<b class="nc">&nbsp;        val _result: MutableList&lt;Movimiento&gt; = mutableListOf()</b>
+<b class="nc">&nbsp;        while (_stmt.step()) {</b>
+<b class="nc">&nbsp;          val _item: Movimiento</b>
+<b class="nc">&nbsp;          val _tmpId: Int</b>
+<b class="nc">&nbsp;          _tmpId = _stmt.getLong(_columnIndexOfId).toInt()</b>
+<b class="nc">&nbsp;          val _tmpCodigoProducto: String</b>
+<b class="nc">&nbsp;          _tmpCodigoProducto = _stmt.getText(_columnIndexOfCodigoProducto)</b>
+<b class="nc">&nbsp;          val _tmpTipo: TipoMovimiento</b>
+<b class="nc">&nbsp;          _tmpTipo = __TipoMovimiento_stringToEnum(_stmt.getText(_columnIndexOfTipo))</b>
+<b class="nc">&nbsp;          val _tmpCantidad: Int</b>
+<b class="nc">&nbsp;          _tmpCantidad = _stmt.getLong(_columnIndexOfCantidad).toInt()</b>
+<b class="nc">&nbsp;          val _tmpMotivo: String</b>
+<b class="nc">&nbsp;          _tmpMotivo = _stmt.getText(_columnIndexOfMotivo)</b>
+<b class="nc">&nbsp;          val _tmpFecha: String</b>
+<b class="nc">&nbsp;          _tmpFecha = _stmt.getText(_columnIndexOfFecha)</b>
+<b class="nc">&nbsp;          val _tmpResponsable: String</b>
+<b class="nc">&nbsp;          _tmpResponsable = _stmt.getText(_columnIndexOfResponsable)</b>
+<b class="nc">&nbsp;          val _tmpResponsableId: Int</b>
+<b class="nc">&nbsp;          _tmpResponsableId = _stmt.getLong(_columnIndexOfResponsableId).toInt()</b>
+<b class="nc">&nbsp;          _item = Movimiento(_tmpId,_tmpCodigoProducto,_tmpTipo,_tmpCantidad,_tmpMotivo,_tmpFecha,_tmpResponsable,_tmpResponsableId)</b>
+<b class="nc">&nbsp;          _result.add(_item)</b>
+&nbsp;        }
+<b class="nc">&nbsp;        _result</b>
+&nbsp;      } finally {
+<b class="nc">&nbsp;        _stmt.close()</b>
+&nbsp;      }
+&nbsp;    }
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __TipoMovimiento_enumToString(_value: TipoMovimiento): String = when (_value) {</b>
+<b class="nc">&nbsp;    TipoMovimiento.ENTRADA -&gt; &quot;ENTRADA&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.SALIDA_VENTA -&gt; &quot;SALIDA_VENTA&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.SALIDA_CONSUMO -&gt; &quot;SALIDA_CONSUMO&quot;</b>
+<b class="nc">&nbsp;    TipoMovimiento.AJUSTE -&gt; &quot;AJUSTE&quot;</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __CategoriaProducto_enumToString(_value: CategoriaProducto): String = when (_value) {</b>
+<b class="nc">&nbsp;    CategoriaProducto.ANIME -&gt; &quot;ANIME&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.VIDEOJUEGOS -&gt; &quot;VIDEOJUEGOS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.ASIAN_KAIJU -&gt; &quot;ASIAN_KAIJU&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.SERIES_PELICULAS -&gt; &quot;SERIES_PELICULAS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.COMICS -&gt; &quot;COMICS&quot;</b>
+<b class="nc">&nbsp;    CategoriaProducto.OTROS -&gt; &quot;OTROS&quot;</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __TipoProducto_enumToString(_value: TipoProducto): String = when (_value) {</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA -&gt; &quot;POLERA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA_MANGA_LARGA -&gt; &quot;POLERA_MANGA_LARGA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERA_SIN_MANGAS -&gt; &quot;POLERA_SIN_MANGAS&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERON_CANGURO -&gt; &quot;POLERON_CANGURO&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.POLERON_POLO -&gt; &quot;POLERON_POLO&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.CHAQUETA -&gt; &quot;CHAQUETA&quot;</b>
+<b class="nc">&nbsp;    TipoProducto.ACCESORIOS -&gt; &quot;ACCESORIOS&quot;</b>
+&nbsp;  }
+&nbsp;
+<b class="nc">&nbsp;  private fun __TipoMovimiento_stringToEnum(_value: String): TipoMovimiento = when (_value) {</b>
+<b class="nc">&nbsp;    &quot;ENTRADA&quot; -&gt; TipoMovimiento.ENTRADA</b>
+<b class="nc">&nbsp;    &quot;SALIDA_VENTA&quot; -&gt; TipoMovimiento.SALIDA_VENTA</b>
+<b class="nc">&nbsp;    &quot;SALIDA_CONSUMO&quot; -&gt; TipoMovimiento.SALIDA_CONSUMO</b>
+<b class="nc">&nbsp;    &quot;AJUSTE&quot; -&gt; TipoMovimiento.AJUSTE</b>
+<b class="nc">&nbsp;    else -&gt; throw IllegalArgumentException(&quot;Can&#39;t convert value to enum, unknown value: &quot; + _value)</b>
+&nbsp;  }
+&nbsp;
+&nbsp;  public companion object {
+<b class="nc">&nbsp;    public fun getRequiredConverters(): List&lt;KClass&lt;*&gt;&gt; = emptyList()</b>
+&nbsp;  }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-07 12:37</div>
+</div>
+</body>
+</html>
