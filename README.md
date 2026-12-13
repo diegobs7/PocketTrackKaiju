@@ -101,7 +101,7 @@ Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app 
 - **Configuración de firma:** `signingConfigs` en `app/build.gradle.kts`, que lee las credenciales desde `keystore.properties` en la raíz (archivo ignorado por Git). El formato está en `keystore.properties.example`.
 - **Cómo generarlo de nuevo:** copiar `keystore.properties.example` a `keystore.properties`, completar las contraseñas de la llave y ejecutar `./gradlew assembleRelease`. El resultado queda en `app/build/outputs/apk/release/app-release.apk`.
 
-| APK firmado | Llave `.jks` |
+| APK firmado | Llave `.jks` (solo local) |
 |---|---|
 | ![APK firmado](docs/apk-firmado.png) | ![Llave jks](docs/llave-jks.png) |
 
