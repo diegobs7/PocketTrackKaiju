@@ -13,6 +13,13 @@ Diego Bergeret · di.bergeret@duocuc.cl
 - App móvil (este repositorio): https://github.com/diegobs7/PocketTrackKaiju
 - Backend de usuarios (compartido con DSY1104): https://github.com/diegobs7/veterinaria-san-marcos-backend
 
+## Documentación y entregables
+- Carpeta de entregables (Drive): <ENLACE_DRIVE_ENTREGABLES>
+- Documentación técnica (PDF): <ENLACE_PDF_DOCUMENTACION_TECNICA>
+- Informe de cobertura y pruebas (PDF): <ENLACE_PDF_INFORME_COBERTURA>
+- Reporte HTML de cobertura: [`docs/cobertura/index.html`](docs/cobertura/index.html)
+- Video de demostración (enlace directo): <ENLACE_DIRECTO_VIDEO>
+
 ## Diseño y planificación
 - Sketch, wireframe, mockup y demás material de diseño del equipo: [Carpeta de Drive](https://drive.google.com/drive/folders/1V6GZy7kpqRMFlPZa9oV5EDltnO8Kaddy?usp=sharing)
 - Planificación en Trello: [Aplicacion Movil Para Kaiju](https://trello.com/b/I1EDK3JD/aplicacion-movil-para-kaiju)
@@ -30,7 +37,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 - **Valor del dólar (API externa):** banner en el catálogo con el dólar del día y precio en USD en cada producto (mindicador.cl).
 - **Formularios validados** (login, registro, producto y movimiento) con mensajes de error por campo. Las reglas viven en los ViewModels, no en las pantallas.
 - **Animaciones** de retroalimentación en los formularios y splash de inicio.
-- **Pruebas:** 115 pruebas unitarias de ViewModels, repositorios y configuración (`app/src/test`) y pruebas de emulación del flujo de login (`app/src/androidTest`).
+- **Pruebas:** 196 pruebas unitarias de ViewModels, repositorios, modelos y configuración (`app/src/test`), con 86,5 % de cobertura de líneas del código lógico (ver `docs/cobertura/index.html`), y pruebas de emulación del flujo de login (`app/src/androidTest`).
 
 ### Permisos por rol
 | Rol | Qué puede hacer |
@@ -82,7 +89,7 @@ Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app 
 
 **Usuarios:** viven en el backend. Se entra con el administrador que crea el backend al arrancar y desde la pantalla de usuarios se crean los demás. Roles de cada app: Administrador, Encargado de inventario y Vendedor.
 
-El catálogo parte vacío: entrar como administrador y crear productos con el botón **+**.
+**Catálogo inicial:** si el catálogo está vacío, la app carga 10 productos de prueba (KAI-001 a KAI-010) para poder probarla de inmediato. Como administrador se pueden agregar, editar o eliminar con el botón **+** y las opciones del detalle.
 
 **Pruebas unitarias:** `./gradlew testDebugUnitTest` (o botón derecho sobre `app/src/test` y *Run Tests*).
 
