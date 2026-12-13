@@ -18,7 +18,8 @@ import kotlinx.coroutines.withContext
 fun FotoProducto(
     codigo: String,
     modifier: Modifier = Modifier,
-    version: Int = 0
+    version: Int = 0,
+    escala: ContentScale = ContentScale.Crop
 ) {
     val contexto = LocalContext.current
     val imagen by produceState<ImageBitmap?>(initialValue = null, codigo, version) {
@@ -30,7 +31,7 @@ fun FotoProducto(
         Image(
             bitmap = it,
             contentDescription = "Foto del producto",
-            contentScale = ContentScale.Crop,
+            contentScale = escala,
             modifier = modifier
         )
     }
