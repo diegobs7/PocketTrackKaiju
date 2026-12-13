@@ -1,5 +1,8 @@
 package com.example.pockettrackkaiju_tea.ui.screen
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -20,13 +23,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -63,6 +66,7 @@ import com.example.pockettrackkaiju_tea.viewmodel.AppViewModelFactory
 import com.example.pockettrackkaiju_tea.viewmodel.ProductoViewModel
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
+import androidx.compose.ui.layout.ContentScale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,6 +91,20 @@ fun PantallaRegistroProducto(
     val contexto = LocalContext.current
     var modoCamara by remember { mutableStateOf<ModoCamara?>(null) }
     var versionFoto by remember { mutableStateOf(0) }
+    var errorGaleria by remember { mutableStateOf<String?>(null) }
+
+    val selectorGaleria = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            if (FotosProducto.guardarDesdeUri(contexto, uri, estado.codigo)) {
+                errorGaleria = null
+                versionFoto++
+            } else {
+                errorGaleria = "No se pudo guardar la imagen elegida."
+            }
+        }
+    }
 
     val intentarRegistrar: () -> Unit = {
         val exito = if (esEdicion) viewModel.guardarCambios() else viewModel.crearProducto()
@@ -103,6 +121,7 @@ fun PantallaRegistroProducto(
             },
             archivoDestino = FotosProducto.archivo(contexto, estado.codigo),
             onFotoCapturada = {
+                errorGaleria = null
                 versionFoto++
                 modoCamara = null
             }
@@ -166,10 +185,28 @@ fun PantallaRegistroProducto(
                     Text("Tomar foto")
                 }
             }
+
+            OutlinedButton(
+                onClick = {
+                    if (viewModel.puedeTomarFoto()) {
+                        selectorGaleria.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text("Elegir de galería")
+            }
+
             estado.errores.errorFoto?.let { TextoApoyoCampo(error = it) }
+            errorGaleria?.let { TextoApoyoCampo(error = it) }
             FotoProducto(
                 codigo = estado.codigo,
                 version = versionFoto,
+                escala= ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp)
