@@ -50,6 +50,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 | Recurso | Permiso y tipo | RF / necesidad del caso que cumple | Qué pasa si el usuario dice que no |
 |---|---|---|---|
 | Cámara (CameraX + ML Kit) | `CAMERA`, permiso peligroso: se pide en tiempo de ejecución al abrir el escáner o la foto | Leer códigos de barras o QR para registrar movimientos y productos más rápido, y tomar la foto del producto | Se explica para qué se usa el permiso y se ofrece abrir los ajustes. La app sigue funcionando: los códigos se pueden escribir a mano. |
+| Selector de fotos del sistema (Photo Picker) | No requiere permisos: el propio sistema muestra la galería y la app solo recibe la imagen elegida | Elegir una foto ya hecha de la galería para el producto, sin tomarla con la cámara | No pide permiso, así que no hay nada que rechazar. Si no se elige ninguna imagen, la foto actual no cambia. Si la imagen no se puede guardar, se muestra un mensaje en el formulario. |
 | Notificaciones | `POST_NOTIFICATIONS`, permiso peligroso desde Android 13: se pide en tiempo de ejecución. Antes de Android 13 no se pide. | Avisar cuando un producto llega a su stock mínimo | No se envían avisos, pero los productos con stock bajo se siguen viendo en la pestaña Alertas. |
 
 ## Endpoints utilizados
