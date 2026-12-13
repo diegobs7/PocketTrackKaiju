@@ -5,7 +5,7 @@
 <html id="htmlId">
 <head>
   <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
-  <title>Coverage Report > KaijuDtosKt</title>
+  <title>Coverage Report > KaijuApi</title>
   <style type="text/css">
     @import "../../css/coverage.css";
     @import "../../css/idea.min.css";
@@ -22,14 +22,14 @@ Current scope:     <a href="../../index.html">all classes</a>
     <a href="../index.html">com.example.pockettrackkaiju_tea.remote.kaiju</a>
 </div>
 
-<h1>Coverage Summary for Class: KaijuDtosKt (com.example.pockettrackkaiju_tea.remote.kaiju)</h1>
+<h1>Coverage Summary for Class: KaijuApi (com.example.pockettrackkaiju_tea.remote.kaiju)</h1>
 
 <table class="coverageStats">
 <tr>
   <th class="name">Class</th>
 </tr>
 <tr>
-  <td class="name">KaijuDtosKt</td>
+  <td class="name">KaijuApi</td>
 </tr>
 
 </table>
@@ -41,68 +41,57 @@ Current scope:     <a href="../../index.html">all classes</a>
 <pre>
 <code class="sourceCode" id="sourceCode">&nbsp;package com.example.pockettrackkaiju_tea.remote.kaiju
 &nbsp;
-&nbsp;/** Clases que reflejan las peticiones y respuestas del backend (/api/v1). */
+&nbsp;import retrofit2.http.Body
+&nbsp;import retrofit2.http.DELETE
+&nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.PATCH
+&nbsp;import retrofit2.http.POST
+&nbsp;import retrofit2.http.PUT
+&nbsp;import retrofit2.http.Path
 &nbsp;
-&nbsp;const val APLICACION_KAIJU = &quot;KAIJU&quot;
+&nbsp;interface KaijuApi {
 &nbsp;
-&nbsp;data class LoginRequest(
-&nbsp;    val email: String,
-&nbsp;    val password: String,
-&nbsp;    val aplicacion: String = APLICACION_KAIJU
-&nbsp;)
+&nbsp;    @POST(&quot;api/v1/auth/login&quot;)
+&nbsp;    suspend fun login(@Body body: LoginRequest): TokenResponse
 &nbsp;
-&nbsp;data class TokenResponse(
-&nbsp;    val accessToken: String,
-&nbsp;    val tokenType: String? = null,
-&nbsp;    val expiresIn: Long = 0
-&nbsp;)
+&nbsp;    @POST(&quot;api/v1/auth/register&quot;)
+&nbsp;    suspend fun registrar(@Body body: RegistroRequest): UsuarioResponse
 &nbsp;
-&nbsp;data class RegistroRequest(
-&nbsp;    val nombre: String,
-&nbsp;    val email: String,
-&nbsp;    val password: String,
-&nbsp;    val aplicacion: String = APLICACION_KAIJU
-&nbsp;)
+&nbsp;    @GET(&quot;api/v1/auth/me&quot;)
+&nbsp;    suspend fun perfil(): UsuarioResponse
 &nbsp;
-&nbsp;data class CrearUsuarioRequest(
-&nbsp;    val nombre: String,
-&nbsp;    val email: String,
-&nbsp;    val password: String,
-&nbsp;    val rol: String
-&nbsp;)
+&nbsp;    @GET(&quot;api/v1/usuarios&quot;)
+&nbsp;    suspend fun listar(): List&lt;UsuarioResponse&gt;
 &nbsp;
-&nbsp;/** El PUT reemplaza todos los datos del perfil: los campos que no se editan se reenvían tal cual. */
-&nbsp;data class ActualizarUsuarioRequest(
-&nbsp;    val nombre: String,
-&nbsp;    val email: String,
-&nbsp;    val rut: String? = null,
-&nbsp;    val apellidos: String? = null,
-&nbsp;    val telefono: String? = null,
-&nbsp;    val fechaNacimiento: String? = null,
-&nbsp;    val region: String? = null,
-&nbsp;    val direccion: String? = null
-&nbsp;)
+&nbsp;    @GET(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun obtener(@Path(&quot;id&quot;) id: Long): UsuarioResponse
 &nbsp;
-&nbsp;data class CambiarRolRequest(val rol: String)
+&nbsp;    @POST(&quot;api/v1/usuarios&quot;)
+&nbsp;    suspend fun crear(@Body body: CrearUsuarioRequest): UsuarioResponse
 &nbsp;
-&nbsp;data class UsuarioResponse(
-&nbsp;    val id: Long,
-&nbsp;    val nombre: String,
-&nbsp;    val email: String,
-&nbsp;    val rol: String,
-&nbsp;    val aplicacion: String? = null,
-&nbsp;    val activo: Boolean = true,
-&nbsp;    val rut: String? = null,
-&nbsp;    val apellidos: String? = null,
-&nbsp;    val telefono: String? = null,
-&nbsp;    val fechaNacimiento: String? = null,
-&nbsp;    val region: String? = null,
-&nbsp;    val direccion: String? = null,
-&nbsp;    val creadoEn: String? = null
-&nbsp;)
+&nbsp;    @PUT(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun actualizar(
+&nbsp;        @Path(&quot;id&quot;) id: Long,
+&nbsp;        @Body body: ActualizarUsuarioRequest
+&nbsp;    ): UsuarioResponse
 &nbsp;
-&nbsp;/** Cuerpo de error del backend: {&quot;status&quot;:409,&quot;error&quot;:&quot;Conflict&quot;,&quot;message&quot;:&quot;...&quot;} */
-&nbsp;data class ErrorResponse(val status: Int? = null, val message: String? = null)
+&nbsp;    @PATCH(&quot;api/v1/usuarios/{id}/rol&quot;)
+&nbsp;    suspend fun cambiarRol(
+&nbsp;        @Path(&quot;id&quot;) id: Long,
+&nbsp;        @Body body: CambiarRolRequest
+&nbsp;    ): UsuarioResponse
+&nbsp;
+&nbsp;    /** Desactiva la cuenta (borrado lógico): el usuario ya no puede iniciar sesión. */
+&nbsp;    @DELETE(&quot;api/v1/usuarios/{id}&quot;)
+&nbsp;    suspend fun desactivar(@Path(&quot;id&quot;) id: Long)
+&nbsp;
+&nbsp;    @PATCH(&quot;api/v1/usuarios/{id}/activar&quot;)
+&nbsp;    suspend fun reactivar(@Path(&quot;id&quot;) id: Long): UsuarioResponse
+&nbsp;
+&nbsp;    /** Borrado permanente (DELETE /{id} solo desactiva). */
+&nbsp;    @DELETE(&quot;api/v1/usuarios/{id}/eliminar&quot;)
+&nbsp;    suspend fun eliminar(@Path(&quot;id&quot;) id: Long)
+&nbsp;}
 </code>
 </pre>
 </div>
@@ -126,7 +115,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-12-07 13:11</div>
+    <div style="float:right;">generated on 2026-12-12 23:02</div>
 </div>
 </body>
 </html>
