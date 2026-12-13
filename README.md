@@ -97,7 +97,7 @@ Repositorio: https://github.com/diegobs7/veterinaria-san-marcos-backend. La app 
 
 ## APK firmado y llave
 - **APK firmado (release):** `entrega/PocketTrackKaiju-release.apk`, firmado con la llave de práctica del curso.
-- **Llave:** `llaves/kaiju-release.jks` (llave creada solo para este curso, no se usa en ninguna app real).
+- **Llave:** la llave `.jks` es solo académica y no se publica en el repositorio. Se entrega al docente por el buzón del AVA. Para generar una propia: `keytool -genkeypair -v -keystore llaves/kaiju-release.jks -alias kaiju -keyalg RSA -keysize 2048 -validity 10000`, y luego completar `keystore.properties` (ver `keystore.properties.example`).
 - **Configuración de firma:** `signingConfigs` en `app/build.gradle.kts`, que lee las credenciales desde `keystore.properties` en la raíz (archivo ignorado por Git). El formato está en `keystore.properties.example`.
 - **Cómo generarlo de nuevo:** copiar `keystore.properties.example` a `keystore.properties`, completar las contraseñas de la llave y ejecutar `./gradlew assembleRelease`. El resultado queda en `app/build/outputs/apk/release/app-release.apk`.
 
