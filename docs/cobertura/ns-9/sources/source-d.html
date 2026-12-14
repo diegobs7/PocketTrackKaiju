@@ -64,7 +64,7 @@ Current scope:     <a href="../../index.html">all classes</a>
     0%
   </span>
   <span class="absValue">
-    (0/13)
+    (0/14)
   </span>
 </td>
 </tr>
@@ -137,7 +137,7 @@ Current scope:     <a href="../../index.html">all classes</a>
     0%
   </span>
   <span class="absValue">
-    (0/15)
+    (0/16)
   </span>
 </td>
 </tr>
@@ -168,7 +168,8 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;fun FotoProducto(
 &nbsp;    codigo: String,
 <b class="nc">&nbsp;    modifier: Modifier = Modifier,</b>
-<b class="nc">&nbsp;    version: Int = 0</b>
+<b class="nc">&nbsp;    version: Int = 0,</b>
+<b class="nc">&nbsp;    escala: ContentScale = ContentScale.Crop</b>
 <b class="nc">&nbsp;) {</b>
 <b class="nc">&nbsp;    val contexto = LocalContext.current</b>
 <b class="nc">&nbsp;    val imagen by produceState&lt;ImageBitmap?&gt;(initialValue = null, codigo, version) {</b>
@@ -180,7 +181,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        Image(</b>
 <b class="nc">&nbsp;            bitmap = it,</b>
 <b class="nc">&nbsp;            contentDescription = &quot;Foto del producto&quot;,</b>
-<b class="nc">&nbsp;            contentScale = ContentScale.Crop,</b>
+<b class="nc">&nbsp;            contentScale = escala,</b>
 <b class="nc">&nbsp;            modifier = modifier</b>
 &nbsp;        )
 <b class="nc">&nbsp;    }</b>
@@ -208,7 +209,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-12-12 23:02</div>
+    <div style="float:right;">generated on 2026-12-14 13:02</div>
 </div>
 </body>
 </html>
