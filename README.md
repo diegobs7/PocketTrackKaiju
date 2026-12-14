@@ -14,11 +14,7 @@ Diego Bergeret · di.bergeret@duocuc.cl
 - Backend de usuarios (compartido con DSY1104): https://github.com/diegobs7/veterinaria-san-marcos-backend
 
 ## Documentación y entregables
-- Carpeta de entregables (Drive): <ENLACE_DRIVE_ENTREGABLES>
-- Documentación técnica (PDF): <ENLACE_PDF_DOCUMENTACION_TECNICA>
-- Informe de cobertura y pruebas (PDF): <ENLACE_PDF_INFORME_COBERTURA>
-- Reporte HTML de cobertura: [`docs/cobertura/index.html`](docs/cobertura/index.html)
-- Video de demostración (enlace directo): <ENLACE_DIRECTO_VIDEO>
+- Carpeta de entregables (Drive): https://drive.google.com/drive/folders/16BwHjGX3-RRdaEWT8G6n2zYmxsr9A2PE?usp=sharing
 
 ## Diseño y planificación
 - Sketch, wireframe, mockup y demás material de diseño del equipo: [Carpeta de Drive](https://drive.google.com/drive/folders/1V6GZy7kpqRMFlPZa9oV5EDltnO8Kaddy?usp=sharing)
